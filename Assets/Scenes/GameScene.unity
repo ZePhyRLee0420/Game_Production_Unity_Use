@@ -18006,6 +18006,36 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8315737602630738694, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
   m_PrefabInstance: {fileID: 4553199446926751622}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4553199446926751625 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7439189777522279863, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
+  m_PrefabInstance: {fileID: 4553199446926751622}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4553199446926751626 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2862616034375780582, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
+  m_PrefabInstance: {fileID: 4553199446926751622}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4553199446926751627 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2803183216658489338, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
+  m_PrefabInstance: {fileID: 4553199446926751622}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4553199446926751628 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5242603745349471406, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
+  m_PrefabInstance: {fileID: 4553199446926751622}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4553199446926751629 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4524419876003301360, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
+  m_PrefabInstance: {fileID: 4553199446926751622}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4553199446926751630 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8217242044700545607, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
+  m_PrefabInstance: {fileID: 4553199446926751622}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7635679463300520975
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18070,6 +18100,30 @@ PrefabInstance:
       propertyPath: upgradePanel
       value: 
       objectReference: {fileID: 2103636579}
+    - target: {fileID: 6670244098284346165, guid: 23c92532961a85649893199aedc45dfc, type: 3}
+      propertyPath: controlsPanel
+      value: 
+      objectReference: {fileID: 4553199446926751628}
+    - target: {fileID: 6670244098284346165, guid: 23c92532961a85649893199aedc45dfc, type: 3}
+      propertyPath: optionsButton
+      value: 
+      objectReference: {fileID: 4553199446926751629}
+    - target: {fileID: 6670244098284346165, guid: 23c92532961a85649893199aedc45dfc, type: 3}
+      propertyPath: settingsPanel
+      value: 
+      objectReference: {fileID: 4553199446926751626}
+    - target: {fileID: 6670244098284346165, guid: 23c92532961a85649893199aedc45dfc, type: 3}
+      propertyPath: controlsButton
+      value: 
+      objectReference: {fileID: 4553199446926751630}
+    - target: {fileID: 6670244098284346165, guid: 23c92532961a85649893199aedc45dfc, type: 3}
+      propertyPath: optionsBackButton
+      value: 
+      objectReference: {fileID: 4553199446926751627}
+    - target: {fileID: 6670244098284346165, guid: 23c92532961a85649893199aedc45dfc, type: 3}
+      propertyPath: controlsBackButton
+      value: 
+      objectReference: {fileID: 4553199446926751625}
     - target: {fileID: 8528752290885000632, guid: 23c92532961a85649893199aedc45dfc, type: 3}
       propertyPath: m_Name
       value: PauseManager
