@@ -58,6 +58,8 @@ public class ZombieStatusOriginally : MonoBehaviour
         count = (int)timer.time / endressStatusUpinterval;
         count2 = (int)timer.time / intervalExp;
 
+        currentTime = timer.time;
+
         /*
         test = (int)timer.time / 15;
 
@@ -78,7 +80,7 @@ public class ZombieStatusOriginally : MonoBehaviour
         }
         */
 
-        if(currentTime >= 30f &&  currentTime <= 60f)
+        if (currentTime >= 30f &&  currentTime <= 60f)
         {
             SpownStatusUp1();
         }
