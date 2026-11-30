@@ -3,7 +3,7 @@ using UnityEngine;
 public class BossStatus : MonoBehaviour
 {
     public int power;
-    public int Hp;
+    public long Hp;
     public float speed;
 
     GameObject bossManager;
