@@ -115,10 +115,10 @@ public class StartButtonScript : MonoBehaviour
         SetBackgroundAlpha(progress);
 
         // Initial menu moves to the right
-        initialMenu.anchoredPosition = Vector2.Lerp( initialMenuPosition, initialMenuPosition + Vector2.right * screenWidth, progress);
+        initialMenu.anchoredPosition = Vector2.Lerp(initialMenuPosition, initialMenuPosition + Vector2.right * screenWidth, progress);
 
         // New menu enters from the left
-        mainMenu.anchoredPosition = Vector2.Lerp( mainMenuPosition + Vector2.left * screenWidth, mainMenuPosition, progress);
+        mainMenu.anchoredPosition = Vector2.Lerp(mainMenuPosition + Vector2.left * screenWidth, mainMenuPosition, progress);
     }
 
     void SetBackgroundAlpha(float alpha)
