@@ -1,27 +1,144 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class StartButtonScript : MonoBehaviour
 {
-    public Button startButton;
+    //background image references
+    [SerializeField] Image background2;
+
+    //menu references
+    [SerializeField] RectTransform initialMenu;
+    [SerializeField] RectTransform mainMenu;
+
+    //button references
+    [SerializeField] Button startButton;
+    [SerializeField] Button gameStartButton;
+
+    //animation duration
+    [SerializeField] float animationDuration = 0.6f;
+
+    Vector2 initialMenuPosition;
+    Vector2 mainMenuPosition;
+
+    float screenWidth;
+
+    bool isAnimating = false;
+    bool isMainMenu = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        startButton.onClick.AddListener(StartGame);
+        initialMenuPosition = initialMenu.anchoredPosition;
+        mainMenuPosition = mainMenu.anchoredPosition;
+
+        screenWidth = initialMenu.rect.width;
+
+        // Set the initial state of the menus
+        SetBackgroundAlpha(0f);
+
+        initialMenu.gameObject.SetActive(true);
+        mainMenu.gameObject.SetActive(false);
+
+        mainMenu.anchoredPosition = mainMenuPosition + Vector2.left * screenWidth;
+
+        SelectButton(startButton.gameObject);
+    }
+
+    public void OpenMainMenu()
+    {
+        if (isAnimating || isMainMenu)
+            return;
+
+        StartCoroutine(MenuTransition(true));
+    }
+
+    public void BackToInitialMenu()
+    {
+        if (isAnimating || !isMainMenu)
+            return;
+
+        StartCoroutine(MenuTransition(false));
+    }
+
+    IEnumerator MenuTransition(bool open)
+    {
+        isAnimating = true;
+
         EventSystem.current.SetSelectedGameObject(null);
-        EventSystem.current.SetSelectedGameObject(startButton.gameObject);
+
+        initialMenu.gameObject.SetActive(true);
+        mainMenu.gameObject.SetActive(true);
+
+        float timer = 0f;
+
+        while (timer < animationDuration)
+        {
+            timer += Time.unscaledDeltaTime;
+
+            float t = Mathf.Clamp01(timer / animationDuration);
+
+            // Ease Out
+            t = 1f - Mathf.Pow(1f - t, 3f);
+
+            float progress = open ? t : 1f - t;
+
+            UpdateTransition(progress);
+
+            yield return null;
+        }
+
+        // Ensure the final state is set correctly
+        UpdateTransition(open ? 1f : 0f);
+
+        isMainMenu = open;
+        isAnimating = false;
+
+        if (open)
+        {
+            initialMenu.gameObject.SetActive(false);
+
+            SelectButton(gameStartButton.gameObject);
+        }
+        else
+        {
+            mainMenu.gameObject.SetActive(false);
+
+            SelectButton(startButton.gameObject);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    void UpdateTransition(float progress)
     {
+        // Background2 alpha changes from 0 to 1 as the transition progresses
+        SetBackgroundAlpha(progress);
 
+        // Initial menu moves to the right
+        initialMenu.anchoredPosition = Vector2.Lerp( initialMenuPosition, initialMenuPosition + Vector2.right * screenWidth, progress);
+
+        // New menu enters from the left
+        mainMenu.anchoredPosition = Vector2.Lerp( mainMenuPosition + Vector2.left * screenWidth, mainMenuPosition, progress);
     }
 
-    void StartGame()
+    void SetBackgroundAlpha(float alpha)
     {
-        // Load the next scene or start the game
-        UnityEngine.SceneManagement.SceneManager.LoadScene("GameScene");
+        Color color = background2.color;
+        color.a = alpha;
+        background2.color = color;
+    }
+
+    void SelectButton(GameObject button)
+    {
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(button);
+    }
+
+    public void StartGame()
+    {
+        if (isAnimating || !isMainMenu)
+            return;
+
+        SceneManager.LoadScene("GameScene");
     }
 }
