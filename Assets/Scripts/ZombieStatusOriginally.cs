@@ -162,7 +162,7 @@ public class ZombieStatusOriginally : MonoBehaviour
 
         speed = 3f;
 
-        exp = 2f;
+        exp = 1.5f;
     }
 
     //90～120秒のステータス
@@ -174,7 +174,7 @@ public class ZombieStatusOriginally : MonoBehaviour
 
         speed = 3.25f;
 
-        exp = 2f;
+        exp = 1.5f;
     }
 
     //120～150秒のステータス
@@ -186,7 +186,7 @@ public class ZombieStatusOriginally : MonoBehaviour
 
         speed = 3.25f;
 
-        exp = 3f;
+        exp = 2f;
     }
 
     //150～180秒のステータス
@@ -198,7 +198,7 @@ public class ZombieStatusOriginally : MonoBehaviour
 
         speed = 3.5f;
 
-        exp = 3f;
+        exp = 2f;
     }
 
     //180～210秒のステータス
@@ -210,7 +210,7 @@ public class ZombieStatusOriginally : MonoBehaviour
 
         speed = 3.5f;
 
-        exp = 4f;
+        exp = 3.5f;
     }
 
     //210～240秒のステータス
@@ -222,7 +222,7 @@ public class ZombieStatusOriginally : MonoBehaviour
 
         speed = 3.75f;
 
-        exp = 4f;
+        exp = 3.5f;
     }
 
     //240～270秒のステータス
@@ -234,7 +234,7 @@ public class ZombieStatusOriginally : MonoBehaviour
 
         speed = 3.75f;
 
-        exp = 5f;
+        exp = 4f;
     }
 
     //270～300秒のステータス
@@ -246,7 +246,7 @@ public class ZombieStatusOriginally : MonoBehaviour
 
         speed = 4f;
 
-        exp = 5f;
+        exp = 4f;
     }
 
     //300秒～ 15秒置きにHpと攻撃力強化

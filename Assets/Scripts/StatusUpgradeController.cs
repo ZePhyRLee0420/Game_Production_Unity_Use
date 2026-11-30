@@ -121,7 +121,7 @@ public class StatusUpgradeController : MonoBehaviour
                 break;
 
             case StatusUpgradeType.BombRadius:
-                playerCombat.explosionRadius += 0.5f;
+                playerCombat.explosionRadius += 0.4f;
 
                 upgradeIconManager.AddUpgrade(upgrade.ToString(), bombRadiusIcon);
                 break;
