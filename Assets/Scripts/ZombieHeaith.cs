@@ -18,6 +18,8 @@ public class ZombieHeaith : MonoBehaviour
     public bool DieFlag = false;
 
     float DieTime = 1.5f;
+
+    Collider col;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,6 +35,8 @@ public class ZombieHeaith : MonoBehaviour
         //Debug.Log("Health" + currentHp);
 
         controller = GetComponent<ZombieController>();
+
+        col = GetComponent<Collider>();
     }
 
     // Update is called once per frame
@@ -93,6 +97,7 @@ public class ZombieHeaith : MonoBehaviour
     void Die()
     {
         DieFlag = true;
+        col.enabled = false;
 
         PlayerEXP playerEXP = player.GetComponent<PlayerEXP>();
 

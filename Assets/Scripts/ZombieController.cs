@@ -34,6 +34,10 @@ public class ZombieController : MonoBehaviour
     bool isLaunched;
 
     ZombieHeaith zombieHeaith;
+
+    Vector3 rota;
+
+    float rotaSpeed = 120f;
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -64,6 +68,8 @@ public class ZombieController : MonoBehaviour
         m_animator.speed = Random.Range(0.9f, 1.1f);
 
         zombieHeaith = GetComponent<ZombieHeaith>();
+
+        rota = new Vector3(Random.Range(-1f,1f), Random.Range(-1f,1f), Random.Range(-1f, 1f));
     }
 
     // Update is called once per frame
@@ -94,12 +100,19 @@ public class ZombieController : MonoBehaviour
         }
 
         m_animator.SetBool("IsAttacking", attackFlag);
+        m_animator.SetBool("Die", zombieHeaith.DieFlag);
 
-        if(agent.enabled == false)
+        if(zombieHeaith.DieFlag == true)
+        {
+            transform.Rotate(rota * rotaSpeed * Time.deltaTime);
+        }
+
+
+        if (agent.enabled == false)
         {
             if(attackArea.activeSelf == true)
             {
-                attackArea.SetActive(true);
+                attackArea.SetActive(false);
             }
         }
 
