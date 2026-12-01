@@ -18,8 +18,6 @@ public class BossStatusOriginally : MonoBehaviour
 
     int count = 0;
 
-    int EndressCount = 5;
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -115,15 +113,9 @@ public class BossStatusOriginally : MonoBehaviour
     {
         power += 40;
 
-        Hp = EndressCount * EndressCount;
-
-        for(int i = 1; i < EndressCount; i++)
-        {
-            Hp *= 10;
-        }  
+        Hp *= 2;
 
         speed += 1f;
 
-        EndressCount++;
     }
 }
