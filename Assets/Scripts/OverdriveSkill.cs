@@ -3,6 +3,8 @@ using UnityEngine;
 public class OverdriveSkill : SkillScript
 {
     [SerializeField] float baseDuration = 5f;
+    [SerializeField] GameObject effect;
+    private GameObject currentEffect;
 
     float durationTimer = 0f;
 
@@ -25,9 +27,17 @@ public class OverdriveSkill : SkillScript
     protected override void ActivateSkill()
     {
         IsActive = true;
+        currentEffect = Instantiate(effect, transform.position, Quaternion.identity);
         durationTimer = baseDuration;
     }
 
+    void LateUpdate()
+    {
+        if (IsActive && currentEffect != null)
+        {
+            currentEffect.transform.position = transform.position;
+        }
+    }
     // Update is called once per frame
     protected override void Update()
     {

@@ -7,6 +7,7 @@ public class SkillSlotUI : MonoBehaviour
     [SerializeField] Image iconImage;
     [SerializeField] TMP_Text levelText;
     [SerializeField] Image backgroundImage;
+    [SerializeField] Image black;
 
     [SerializeField] Image cooldownImage;
 
@@ -33,6 +34,7 @@ public class SkillSlotUI : MonoBehaviour
 
         iconImage.enabled = true;
         levelText.enabled = true;
+        black.enabled = true;
 
         iconImage.sprite = skill.SkillIcon;
         levelText.text = "Lv." + skill.GetSkillLevel();
@@ -46,6 +48,7 @@ public class SkillSlotUI : MonoBehaviour
 
         iconImage.enabled = false;
         levelText.enabled = false;
+        black.enabled = false;
 
         SetSelected(false);
     }

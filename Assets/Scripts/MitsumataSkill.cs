@@ -3,6 +3,8 @@ using UnityEngine;
 public class MitsumataSkill : SkillScript
 {
     [SerializeField] float duration = 5f;
+    [SerializeField] GameObject effect;
+    private GameObject currentEffect;
     float durationTimer = 0f;
     public bool IsActive { get; private set; } = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -22,7 +24,16 @@ public class MitsumataSkill : SkillScript
     protected override void ActivateSkill()
     {
         IsActive = true;
+        currentEffect = Instantiate(effect, transform.position, Quaternion.identity);
         durationTimer = duration;
+    }
+
+    void LateUpdate()
+    {
+        if (IsActive && currentEffect != null)
+        {
+            currentEffect.transform.position = transform.position;
+        }
     }
 
     // Update is called once per frame
