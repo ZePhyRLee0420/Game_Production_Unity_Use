@@ -4,7 +4,7 @@ public class BossStatusOriginally : MonoBehaviour
 {
     //初期ステータス
     public int power = 15;
-    public int  Hp = 10000;
+    public int  Hp = 1000;
     public float speed = 2.5f;
     //ここまで
 
@@ -72,9 +72,9 @@ public class BossStatusOriginally : MonoBehaviour
     //2体目のボスのステータス
     void StatusUp1()
     {
-        power = 25;
+        power = 30;
 
-        Hp = 400000;
+        Hp = 40000;
 
         speed = 3f;
     }
@@ -82,9 +82,9 @@ public class BossStatusOriginally : MonoBehaviour
     //3体目のボスのステータス
     void StatusUp2()
     {
-        power = 40;
+        power = 50;
 
-        Hp = 9000000;
+        Hp = 90000;
 
         speed = 3.5f;
     }
@@ -92,10 +92,10 @@ public class BossStatusOriginally : MonoBehaviour
     //4体目のボスのステータス
     void StatusUp3()
     {
-        power = 50;
+        power = 70;
 
 
-        Hp = 16000000;
+        Hp = 160000;
 
         speed = 4.5f;
     }
@@ -103,9 +103,9 @@ public class BossStatusOriginally : MonoBehaviour
     //5体目のボスのステータス
     void StatusUp4()
     {
-        power = 70;
+        power = 90;
 
-        Hp = 250000000;
+        Hp = 250000;
 
         speed = 5.5f;
     }
@@ -113,9 +113,9 @@ public class BossStatusOriginally : MonoBehaviour
     //5体以降ボスのステータス
     void StatusUpEndress()
     {
-        power += 20;
+        power += 30;
 
-        Hp = EndressCount * EndressCount * 1000000;
+        Hp = EndressCount * EndressCount;
 
         for(int i = 5; i < EndressCount; i++)
         {
