@@ -3,6 +3,8 @@ using UnityEngine;
 public class TwinBombSkill : SkillScript
 {
     [SerializeField] float duration = 10f;
+    [SerializeField] GameObject effect;
+    private GameObject currentEffect;
     float durationTimer = 0f;
     public bool IsActive { get; private set; } = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -21,7 +23,16 @@ public class TwinBombSkill : SkillScript
     protected override void ActivateSkill()
     {
         IsActive = true;
+        currentEffect = Instantiate(effect, transform.position, Quaternion.identity);
         durationTimer = duration;
+    }
+
+    private void LateUpdate()
+    {
+        if (IsActive && currentEffect != null)
+        {
+            currentEffect.transform.position = transform.position;
+        }
     }
     protected override void Update()
     {
