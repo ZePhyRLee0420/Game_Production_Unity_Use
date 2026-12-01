@@ -16,6 +16,14 @@ public class StartButtonScript : MonoBehaviour
     //button references
     [SerializeField] Button startButton;
     [SerializeField] Button gameStartButton;
+    [SerializeField] Button optionsButton;
+    [SerializeField] Button optionsBackButton;
+    [SerializeField] Button controlsButton;
+    [SerializeField] Button controlsBackButton; 
+
+    //panel references
+    [SerializeField] GameObject optionsPanel;
+    [SerializeField] GameObject controlsPanel;
 
     //animation duration
     [SerializeField] float animationDuration = 0.6f;
@@ -40,6 +48,8 @@ public class StartButtonScript : MonoBehaviour
 
         initialMenu.gameObject.SetActive(true);
         mainMenu.gameObject.SetActive(false);
+        optionsPanel.SetActive(false);
+        controlsPanel.SetActive(false);
 
         mainMenu.anchoredPosition = mainMenuPosition + Vector2.left * screenWidth;
 
@@ -140,5 +150,31 @@ public class StartButtonScript : MonoBehaviour
             return;
 
         SceneManager.LoadScene("GameScene");
+    }
+
+    public void Options()
+    {
+        optionsPanel.SetActive(true);
+
+        SelectButton(optionsBackButton.gameObject);
+    }
+
+    public void BackToMainMenu(GameObject button)
+    {
+        optionsPanel.SetActive(false);
+        controlsPanel.SetActive(false);
+        SelectButton(button);
+    }
+
+    public void Controls()
+    {
+        controlsPanel.SetActive(true);
+
+        SelectButton(controlsBackButton.gameObject);
+    }
+
+    public void Quit()
+    {
+        Application.Quit();
     }
 }
