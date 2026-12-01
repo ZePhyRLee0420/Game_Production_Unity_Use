@@ -256,7 +256,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     {
         power +=endressStatusUpCount * 10;
         Hp +=endressStatusUpCount * 100;
-        speed += 0.3f;
+        speed += 0.5f;
 
         endressStatusUpCount++;
     }
