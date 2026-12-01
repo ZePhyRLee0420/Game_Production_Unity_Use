@@ -14,7 +14,7 @@ public class ZombieController : MonoBehaviour
 
     bool attackFlag = false;
 
-    float attackDistance = 3;
+    float attackDistance = 3.23f;
 
     float attackTime = 0;
 
@@ -129,7 +129,7 @@ public class ZombieController : MonoBehaviour
             }
             if (agent.enabled)
             {
-                agent.isStopped = true;
+                //agent.isStopped = true;
             }
         }
 
