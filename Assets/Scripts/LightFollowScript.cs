@@ -12,6 +12,9 @@ public class LightFollowScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (target != null)
+        {
+            transform.position = target.position + target.up * 7f;
+        }
     }
 }
