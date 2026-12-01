@@ -7,7 +7,7 @@ public class BombController : MonoBehaviour
     public float explodeRadius;
     public float explosionForce = 10f;
 
-    public int damage;
+    public long damage;
 
     protected bool hasExploded = false;
 

@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class ZombieHeaith : MonoBehaviour
 {
-    int maxHp;
-    int currentHp;
+    long maxHp;
+    long currentHp;
     GameObject player;
 
     GameObject originalStatusObject;
@@ -61,7 +61,7 @@ public class ZombieHeaith : MonoBehaviour
         
     }
 
-    public void TakeDamage(int value)
+    public void TakeDamage(long value)
     {
         currentHp -= value;
 

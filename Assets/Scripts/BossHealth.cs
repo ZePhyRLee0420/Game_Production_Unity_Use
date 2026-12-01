@@ -75,7 +75,7 @@ public class BossHealth : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int value)
+    public void TakeDamage(long value)
     {
         if(dieFlag == true)
         {
