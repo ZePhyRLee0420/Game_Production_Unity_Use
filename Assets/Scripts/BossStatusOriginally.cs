@@ -84,7 +84,7 @@ public class BossStatusOriginally : MonoBehaviour
     {
         power = 60;
 
-        Hp = 9000;
+        Hp = 24000;
 
         speed = 3.5f;
     }
@@ -95,7 +95,7 @@ public class BossStatusOriginally : MonoBehaviour
         power = 80;
 
 
-        Hp = 16000;
+        Hp = 120000;
 
         speed = 4.5f;
     }
@@ -122,7 +122,7 @@ public class BossStatusOriginally : MonoBehaviour
             Hp *= 10;
         }  
 
-        speed += 0.8f;
+        speed += 1f;
 
         EndressCount++;
     }
