@@ -12,7 +12,7 @@ public class DamageUIController : MonoBehaviour
     float moveSpeed = 0.4f;
 
     float fadeOutSpeed = 1f;
-    public long damage;
+    public int damage;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
