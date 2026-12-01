@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class BossHealth : MonoBehaviour
 {
-    long maxHp;
-    [SerializeField]long currentHp;
+    public long maxHp;
+    public long currentHp;
 
 
     GameObject bossManager;
@@ -75,7 +75,7 @@ public class BossHealth : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int value)
+    public void TakeDamage(long value)
     {
         if(dieFlag == true)
         {
