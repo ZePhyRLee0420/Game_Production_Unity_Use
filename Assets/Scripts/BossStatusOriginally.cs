@@ -105,7 +105,7 @@ public class BossStatusOriginally : MonoBehaviour
     {
         power = 90;
 
-        Hp = 25000;
+        Hp = 250000;
 
         speed = 5.5f;
     }
@@ -117,12 +117,12 @@ public class BossStatusOriginally : MonoBehaviour
 
         Hp = EndressCount * EndressCount;
 
-        for(int i = 5; i < EndressCount; i++)
+        for(int i = 1; i < EndressCount; i++)
         {
             Hp *= 10;
-        }   
+        }  
 
-        speed += 0.75f;
+        speed += 0.8f;
 
         EndressCount++;
     }

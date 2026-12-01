@@ -4,7 +4,7 @@ using UnityEngine.AI;
 //ゾンビのスポーン時に参照するステータスのスクリプト
 public class ZombieStatusOriginally : MonoBehaviour
 {
-    public int power = 2;
+    public int power = 5;
     public int Hp = 10;
     public float exp = 1f;
     public float speed = 2.5f;
@@ -146,7 +146,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     //30～60秒のステータス
     void SpownStatusUp1()
     {
-        power = 3;
+        power = 8;
 
         Hp = 20;
 
@@ -158,7 +158,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     //60～90秒のステータス
     void SpownStatusUp2()
     {
-        power = 5;
+        power = 10;
 
         Hp = 25;
 
@@ -170,7 +170,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     //90～120秒のステータス
     void SpownStatusUp3()
     {
-        power = 6;
+        power = 13;
 
         Hp = 30;
 
@@ -182,7 +182,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     //120～150秒のステータス
     void SpownStatusUp4()
     {
-        power = 9;
+        power = 15;
 
         Hp = 50;
 
@@ -194,7 +194,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     //150～180秒のステータス
     void SpownStatusUp5()
     {
-        power = 14;
+        power = 20;
 
         Hp = 60;
 
@@ -206,7 +206,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     //180～210秒のステータス
     void SpownStatusUp6()
     {
-        power = 19;
+        power = 25;
 
         Hp = 80;
 
@@ -218,7 +218,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     //210～240秒のステータス
     void SpownStatusUp7()
     {
-        power = 24;
+        power = 30;
 
         Hp = 90;
 
@@ -230,7 +230,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     //240～270秒のステータス
     void SpownStatusUp8()
     {
-        power = 30;
+        power = 35;
 
         Hp = 110;
 
@@ -242,7 +242,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     //270～300秒のステータス
     void SpownStatusUp9()
     {
-        power = 35;
+        power = 40;
 
         Hp = 110;
 
@@ -254,7 +254,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     //300秒～ 15秒置きにHpと攻撃力強化
     void SpownStatusUpEndress()
     {
-        power +=endressStatusUpCount * 6;
+        power +=endressStatusUpCount * 10;
         Hp +=endressStatusUpCount * 100;
         speed += 0.3f;
 
