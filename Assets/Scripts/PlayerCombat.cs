@@ -7,7 +7,7 @@ public class PlayerCombat : MonoBehaviour
     public GameObject bombPrefab;
     public Transform throwPoint;
     public float throwForce = 15f;
-    public long bombDamage = 10;
+    public int bombDamage = 10;
     public float explosionRadius = 5f;
     public float throwCooldown = 0.5f;
     float cooldownTimer = 0f;
