@@ -4,7 +4,7 @@ public class BossStatusOriginally : MonoBehaviour
 {
     //初期ステータス
     public int power = 15;
-    public long  Hp = 1000;
+    public int  Hp = 1000;
     public float speed = 2.5f;
     //ここまで
 
