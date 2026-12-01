@@ -22,13 +22,13 @@ public class UpgradeIconManager : MonoBehaviour
         {
             levels[upgradeID]++;
 
-            icons[upgradeID].UpdateLevel(levels[upgradeID]);
+            icons[upgradeID].UpdateLevelStatus(levels[upgradeID]);
         }
         else
         {
             UpgradeIconUI newIcon = Instantiate(iconPrefab, iconContainer);
 
-            newIcon.Setup(icon, 1);
+            newIcon.SetupStatus(icon, 1);
 
             icons.Add(upgradeID, newIcon);
             levels.Add(upgradeID, 1);
