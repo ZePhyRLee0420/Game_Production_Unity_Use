@@ -14,7 +14,7 @@ public class LightFollowScript : MonoBehaviour
     {
         if (target != null)
         {
-            transform.position = target.position + target.up * 7f;
+            transform.position = target.position + target.up * 5f;
         }
     }
 }

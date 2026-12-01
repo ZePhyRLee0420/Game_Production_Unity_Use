@@ -17,12 +17,21 @@ public class UpgradeIconUI : MonoBehaviour
     {
         
     }
-    public void Setup(Sprite icon, int level)
+    public void SetupStatus(Sprite icon, int level)
     {
         iconImage.sprite = icon;
-        UpdateLevel(level);
+        UpdateLevelStatus(level);
     }
-    public void UpdateLevel(int level)
+    public void SetupSkill(Sprite icon, int level)
+    {
+        iconImage.sprite = icon;
+        UpdateLevelSkill(level);
+    }
+    public void UpdateLevelStatus(int level)
+    {
+        levelText.text = "x" + level;
+    }
+    public void UpdateLevelSkill(int level)
     {
         levelText.text = "Lv." + level;
     }

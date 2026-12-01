@@ -14,7 +14,8 @@ public class PauseStatusUI : MonoBehaviour
     [SerializeField] TMP_Text timeText;
 
     //Icon UI
-    [SerializeField] UpgradeIconUI iconPrefab;
+    [SerializeField] UpgradeIconUI skillIconPrefab;
+    [SerializeField] UpgradeIconUI statusIconPrefab;
     [SerializeField] Transform skillIconContainer;
     [SerializeField] Transform upgradeIconContainer;
 
@@ -42,9 +43,9 @@ public class PauseStatusUI : MonoBehaviour
 
         foreach (SkillScript skill in skillManager.GetOwnedSkills())
         {
-            UpgradeIconUI newIcon = Instantiate(iconPrefab, skillIconContainer);
+            UpgradeIconUI newIcon = Instantiate(skillIconPrefab, skillIconContainer);
 
-            newIcon.Setup(skill.SkillIcon, skill.GetSkillLevel()
+            newIcon.SetupSkill(skill.SkillIcon, skill.GetSkillLevel()
             );
         }
     }
@@ -54,13 +55,13 @@ public class PauseStatusUI : MonoBehaviour
 
         foreach (var upgrade in upgradeIconManager.GetIcons())
         {
-            UpgradeIconUI newIcon = Instantiate(iconPrefab, upgradeIconContainer);
+            UpgradeIconUI newIcon = Instantiate(statusIconPrefab, upgradeIconContainer);
 
             Sprite icon = upgrade.Value.GetIcon();
 
             int level = upgradeIconManager.GetUpgradeLevel(upgrade.Key);
 
-            newIcon.Setup(icon, level);
+            newIcon.SetupStatus(icon, level);
         }
     }
     void ClearIcons(Transform container)
