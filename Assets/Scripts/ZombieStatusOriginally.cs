@@ -256,7 +256,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     {
         power +=endressStatusUpCount * 6;
         Hp +=endressStatusUpCount * 100;
-        speed += 0.2f;
+        speed += 0.3f;
 
         endressStatusUpCount++;
     }
@@ -264,7 +264,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     //300秒～　一分置きに経験値アップ
     void expUpEndress()
     {
-        exp += 0.5f;
+        exp += 0.2f;
     }
 
     /*
