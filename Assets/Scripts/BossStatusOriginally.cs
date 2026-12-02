@@ -3,7 +3,7 @@ using UnityEngine;
 public class BossStatusOriginally : MonoBehaviour
 {
     //初期ステータス
-    public int power = 30;
+    public int power = 50;
     public int  Hp = 1000;
     public float speed = 2.5f;
     //ここまで
@@ -70,7 +70,7 @@ public class BossStatusOriginally : MonoBehaviour
     //2体目のボスのステータス
     void StatusUp1()
     {
-        power = 50;
+        power = 70;
 
         Hp = 4000;
 
@@ -80,7 +80,7 @@ public class BossStatusOriginally : MonoBehaviour
     //3体目のボスのステータス
     void StatusUp2()
     {
-        power = 70;
+        power = 100;
 
         Hp = 24000;
 
@@ -90,7 +90,7 @@ public class BossStatusOriginally : MonoBehaviour
     //4体目のボスのステータス
     void StatusUp3()
     {
-        power = 100;
+        power = 140;
 
 
         Hp = 120000;
@@ -101,7 +101,7 @@ public class BossStatusOriginally : MonoBehaviour
     //5体目のボスのステータス
     void StatusUp4()
     {
-        power = 140;
+        power = 170;
 
         Hp = 250000;
 
