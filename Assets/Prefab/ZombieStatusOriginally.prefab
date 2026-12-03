@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 943184956969223648}
   - component: {fileID: 1251513594667611833}
+  - component: {fileID: 8056175314682972933}
   m_Layer: 0
   m_Name: ZombieStatusOriginally
   m_TagString: Untagged
@@ -44,7 +45,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d022a88a552ff445a716099607bc044, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieStatusOriginally
+  power: 2
+  Hp: 10
+  exp: 1
+  speed: 2.5
+--- !u!114 &8056175314682972933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4293896421111452195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f038c8bac8718c46acf47dd0970b30b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Zombie2StatusOriginally
   power: 5
   Hp: 10
   exp: 1
-  speed: 4.5
+  speed: 2.5

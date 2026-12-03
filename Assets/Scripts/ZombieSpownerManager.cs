@@ -6,6 +6,7 @@ using System.Linq;               // OrderBy, Where, Select用
 public class ZombieSpownerManager : MonoBehaviour
 {
     [SerializeField] GameObject zombie;
+    [SerializeField] GameObject zombie2;
 
     [SerializeField] GameObject timerObject;
 
@@ -40,6 +41,8 @@ public class ZombieSpownerManager : MonoBehaviour
 
     int d = 1;
 
+    int zombie2SpownCount = 0;
+
     GameObject player;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -67,6 +70,11 @@ public class ZombieSpownerManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(timer.time >= 150)
+        {
+            zombie2SpownCount = ((int)timer.time + 30) / 60 - 2;
+        }
+
         var SpownerList = new List<(GameObject obj, float num)>();
 
         for(int i = 0;  i < spownerobjects.Length; i++)
@@ -101,7 +109,16 @@ public class ZombieSpownerManager : MonoBehaviour
 
                     Vector3 offset = new Vector3(UnityEngine.Random.Range(-6,6),0f, UnityEngine.Random.Range(-1, 1));
 
-                    Instantiate(zombie, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
+                    if(zombie2SpownCount > 0)
+                    {
+                        Instantiate(zombie2, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
+                        zombie2SpownCount--;
+                    }
+
+                    else
+                    {
+                        Instantiate(zombie, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
+                    }
                 }
             }
 

@@ -20,6 +20,6 @@ public class resultZombie : MonoBehaviour
             num = SaveData.instance.zombieKillCount;
         }
 
-        resultText.text = "ZombieKillCount" + num;
+        resultText.text = "ZombieKillCount\n" + num;
     }
 }
