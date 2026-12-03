@@ -48,8 +48,8 @@ public class PlayerEXP : MonoBehaviour
 
         currentLevel++;
 
-        health.maxHP += 25;
-        health.currentHP += 25;
+        health.maxHP += 20;
+        health.currentHP += 20;
 
         damage.bombDamage = 10 + ((currentLevel * currentLevel ) + ((statusUpgradeController.statusAttackLevel) * (statusUpgradeController.statusAttackLevel)));
 

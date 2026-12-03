@@ -101,8 +101,8 @@ public class StatusUpgradeController : MonoBehaviour
         switch (upgrade)
         {
             case StatusUpgradeType.MaxHP:
-                playerHealth.maxHP += 60;
-                playerHealth.currentHP += 60;
+                playerHealth.maxHP += 40;
+                playerHealth.currentHP += 40;
 
                 upgradeIconManager.AddUpgrade(upgrade.ToString(), maxHPIcon);
                 break;
@@ -115,13 +115,13 @@ public class StatusUpgradeController : MonoBehaviour
                 break;
 
             case StatusUpgradeType.MoveSpeed:
-                playerController.moveSpeed += 0.6f;
+                playerController.moveSpeed += 0.3f;
 
                 upgradeIconManager.AddUpgrade(upgrade.ToString(), moveSpeedIcon);
                 break;
 
             case StatusUpgradeType.BombRadius:
-                playerCombat.explosionRadius += 0.3f;
+                playerCombat.explosionRadius += 0.15f;
 
                 upgradeIconManager.AddUpgrade(upgrade.ToString(), bombRadiusIcon);
                 break;
