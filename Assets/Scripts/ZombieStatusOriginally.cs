@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-//ゾンビのスポーン時に参照するステータスのスクリプト
+//普通のゾンビのスポーン時に参照するステータスのスクリプト
 public class ZombieStatusOriginally : MonoBehaviour
 {
     public int power = 5;
@@ -17,11 +17,6 @@ public class ZombieStatusOriginally : MonoBehaviour
     int count = 0;
 
     int b = 21;
-
-    GameObject bossManager;
-
-    BossFlag bossFlag;
-
 
     int c = 6;
 
@@ -48,8 +43,6 @@ public class ZombieStatusOriginally : MonoBehaviour
         timerObject = GameObject.Find("Timer");
         timer = timerObject.GetComponent<Timer>();
 
-        bossManager = GameObject.Find("BossManager");
-        bossFlag = bossManager.GetComponent<BossFlag>();
     }
 
     // Update is called once per frame

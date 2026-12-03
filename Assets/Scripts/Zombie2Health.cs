@@ -1,19 +1,19 @@
 using UnityEngine;
 
-public class ZombieHeaith : MonoBehaviour
+public class Zombie2Health : MonoBehaviour
 {
     int maxHp;
     int currentHp;
     GameObject player;
 
     GameObject originalStatusObject;
-    ZombieStatusOriginally originallyStatus;
+    Zombie2StatusOriginally originallyStatus;
 
     [SerializeField] GameObject damageUI;
 
     float exp;
 
-    ZombieController controller;
+    ZombieMove2 controller;
 
     public bool DieFlag = false;
 
@@ -23,8 +23,9 @@ public class ZombieHeaith : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         originalStatusObject = GameObject.Find("ZombieStatusOriginally");
-        originallyStatus = originalStatusObject.GetComponent<ZombieStatusOriginally>();
+        originallyStatus = originalStatusObject.GetComponent<Zombie2StatusOriginally>();
 
         maxHp = originallyStatus.Hp;
         currentHp = maxHp;
@@ -34,7 +35,7 @@ public class ZombieHeaith : MonoBehaviour
         player = GameObject.Find("Player");
         //Debug.Log("Health" + currentHp);
 
-        controller = GetComponent<ZombieController>();
+        controller = GetComponent<ZombieMove2>();
 
         col = GetComponent<Collider>();
     }
@@ -47,18 +48,15 @@ public class ZombieHeaith : MonoBehaviour
             Die();
         }
 
-        if(DieFlag == true)
+        if (DieFlag == true)
         {
             DieTime -= Time.deltaTime;
 
-            if(DieTime <= 0)
+            if (DieTime <= 0)
             {
                 Destroy(gameObject);
             }
         }
-
-        
-        
     }
 
     public void TakeDamage(int value)
@@ -69,21 +67,21 @@ public class ZombieHeaith : MonoBehaviour
         Vector3 DamageUIpos = transform.position;
         DamageUIpos.x += 1f;
 
-        GameObject obj = Instantiate(damageUI, DamageUIpos, Quaternion.identity );
+        GameObject obj = Instantiate(damageUI, DamageUIpos, Quaternion.identity);
         //obj.transform.SetParent(this.transform);
 
         Transform childTransform = obj.transform.Find("Text");
         GameObject child = childTransform.gameObject;
 
-        if(child != null)
+        if (child != null)
         {
             DamageUIController controller = child.GetComponent<DamageUIController>();
             controller.damage = value;
         }
 
-        Destroy(obj,1f);
+        Destroy(obj, 1f);
 
-        if(currentHp > 0)
+        if (currentHp > 0)
         {
             Vector3 force = new Vector3(0f, 5f, 0);
             Vector3 random = new Vector3(Random.Range(-3, 3), 0, Random.Range(-3, 3));
@@ -109,7 +107,7 @@ public class ZombieHeaith : MonoBehaviour
         SaveData.instance.zombieKillCount++;
 
         Vector3 force = new Vector3(0, 1600, 0);
-        Vector3 random = new Vector3(Random.Range(-1500,1500),0, Random.Range(-1500, 1500));
+        Vector3 random = new Vector3(Random.Range(-1500, 1500), 0, Random.Range(-1500, 1500));
         force += random;
 
         controller.LaunchUpward(force);

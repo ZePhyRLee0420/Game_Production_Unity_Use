@@ -33,7 +33,7 @@ public class ZombieController : MonoBehaviour
 
     bool isLaunched;
 
-    ZombieHeaith zombieHeaith;
+    ZombieHealth zombieHeaith;
 
     Vector3 rota;
 
@@ -67,7 +67,7 @@ public class ZombieController : MonoBehaviour
 
         m_animator.speed = Random.Range(0.9f, 1.1f);
 
-        zombieHeaith = GetComponent<ZombieHeaith>();
+        zombieHeaith = GetComponent<ZombieHealth>();
 
         rota = new Vector3(Random.Range(-1f,1f), Random.Range(-1f,1f), Random.Range(-1f, 1f));
     }
@@ -116,7 +116,7 @@ public class ZombieController : MonoBehaviour
             }
         }
 
-        else if ( attackFlag && zombieHeaith.DieFlag == false)
+        else if ( attackFlag == true && zombieHeaith.DieFlag == false)
         {
             if (attackArea.activeSelf == false && attackTime >= attackStartUpTime  && attackTime <= attackAreaOnTimeEnd)
             {
@@ -127,6 +127,23 @@ public class ZombieController : MonoBehaviour
             {
                 attackArea.SetActive(false);
             }
+
+            if(attackStartUpTime > attackTime)
+            {
+                Vector3 direction = player.transform.position - transform.position;
+                float rotationSpeed = 90f;
+
+                // Y軸（高さ）を0にして水平方向のベクトルのみにする
+                direction.y = 0;
+
+                if (direction != Vector3.zero)
+                {
+                    // その方向を向く回転を計算して適用
+                    UnityEngine.Quaternion targetRotation = UnityEngine.Quaternion.LookRotation(direction);
+                    transform.rotation = UnityEngine.Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+                }
+            }
+
             if (agent.enabled)
             {
                 //agent.isStopped = true;

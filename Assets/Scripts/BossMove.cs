@@ -148,13 +148,7 @@ public class BossMove : MonoBehaviour
                 }
             }
 
-            /*
-            if (attackTime >= 1.3f && attackTime <= attackStartUpTime - 0.3f && rotateFlag == true)
-            {
-                this.transform.Rotate(0f, -360f * Time.deltaTime, 0f);
-                //rotateFlag = false;
-            }
-            */
+            
             if (attackTime >= attackStartUpTime && attackTime <= attackAreaSetactiveTimeEnd)
             {
                 if(attackArea.activeSelf == false)

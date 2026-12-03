@@ -71,12 +71,20 @@ public class BombController : MonoBehaviour
                 );
             }
 
-            ZombieHeaith enemy = hit.GetComponent<ZombieHeaith>();
+            ZombieHealth enemy = hit.GetComponent<ZombieHealth>();
 
             if (enemy != null)
             {
                 enemy.TakeDamage(damage);
             }
+
+            Zombie2Health enemy2 = hit.GetComponent<Zombie2Health>();
+
+            if (enemy2 != null)
+            {
+                enemy2.TakeDamage(damage);
+            }
+
 
             BossHealth boss = hit.GetComponent<BossHealth>();
 
