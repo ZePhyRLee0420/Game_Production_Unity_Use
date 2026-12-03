@@ -18404,6 +18404,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
+      propertyPath: zombie2
+      value: 
+      objectReference: {fileID: 2487451950306935085, guid: 80fc0cb05ebb5904da540c5e0934ca21, type: 3}
+    - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
       propertyPath: timerObject
       value: 
       objectReference: {fileID: 1743465503}
