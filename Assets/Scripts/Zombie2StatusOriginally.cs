@@ -134,7 +134,7 @@ public class Zombie2StatusOriginally : MonoBehaviour
 
         Hp = 360;
 
-        speed = 3.25f;
+        speed = 3f;
 
         exp = 1.5f;
     }
@@ -146,7 +146,7 @@ public class Zombie2StatusOriginally : MonoBehaviour
 
         Hp = 720;
 
-        speed = 3.25f;
+        speed = 3f;
 
         exp = 2f;
     }
@@ -154,68 +154,68 @@ public class Zombie2StatusOriginally : MonoBehaviour
     //150～180秒のステータス
     void SpownStatusUp5()
     {
-        power = 20;
+        power = 15;
 
-        Hp = 1500;
+        Hp = 1000;
 
-        speed = 3.5f;
+        speed = 3.2f;
 
-        exp = 2f;
+        exp = 3f;
     }
 
     //180～210秒のステータス
     void SpownStatusUp6()
     {
-        power = 25;
+        power = 20;
 
-        Hp = 2600;
+        Hp = 1500;
 
-        speed = 3.5f;
+        speed = 3.4f;
 
-        exp = 3.5f;
+        exp = 4f;
     }
 
     //210～240秒のステータス
     void SpownStatusUp7()
     {
-        power = 30;
+        power = 25;
 
-        Hp = 4000;
+        Hp = 2000;
 
-        speed = 3.75f;
+        speed = 3.4f;
 
-        exp = 3.5f;
+        exp = 4f;
     }
 
     //240～270秒のステータス
     void SpownStatusUp8()
     {
-        power = 35;
+        power = 30;
 
-        Hp = 5400;
+        Hp = 2500;
 
-        speed = 3.75f;
+        speed = 3.6f;
 
-        exp = 4f;
+        exp = 5f;
     }
 
     //270～300秒のステータス
     void SpownStatusUp9()
     {
-        power = 40;
+        power = 35;
 
-        Hp = 8500;
+        Hp = 3000;
 
-        speed = 4f;
+        speed = 3.6f;
 
-        exp = 4f;
+        exp = 5f;
     }
 
     //300秒～ 15秒置きにHpと攻撃力強化
     void SpownStatusUpEndress()
     {
         power += endressStatusUpCount * 5;
-        Hp += 3000 + endressStatusUpCount * 500;
+        Hp += 1000 + endressStatusUpCount * 500;
         speed += 0.25f;
 
         endressStatusUpCount++;
