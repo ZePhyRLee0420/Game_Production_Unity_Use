@@ -45,4 +45,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpownerManager
   zombie: {fileID: 1891501014688843449, guid: bb96419aaeaf1514fb0cd35ef53d4524, type: 3}
+  zombie2: {fileID: 0}
   timerObject: {fileID: 0}
