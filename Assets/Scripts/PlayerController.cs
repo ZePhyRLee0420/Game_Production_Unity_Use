@@ -5,10 +5,13 @@ public class PlayerController : MonoBehaviour
     public Transform cameraTransform;
 
     //InputAction dashAction;
-    public float dashSpeed = 8f;
+    public float dashSpeedMultiplier = 4f;
     float currentSpeed;
     PlayerDashController playerDash;
     public float moveSpeed = 2f;
+    public float moveSpeedMultiplier = 1f;
+
+    private bool isDashing = false;
     public float turnSpeed = 20f;
 
     Vector3 m_Movement;
@@ -91,16 +94,25 @@ public class PlayerController : MonoBehaviour
             transform.rotation = m_Rotation;
         }
 
+        if (isDashing)
+        {
+            currentSpeed = moveSpeed * moveSpeedMultiplier * dashSpeedMultiplier;
+        }
+        else
+        {
+            currentSpeed = moveSpeed * moveSpeedMultiplier;
+        }
+
         agent.Move(moveDirection.normalized * currentSpeed * Time.deltaTime);
     }
     void StartDash()
     {
-        currentSpeed = dashSpeed;
+        isDashing = true;
     }
 
     void EndDash()
     {
-        currentSpeed = moveSpeed;
+        isDashing = false;
     }
     void OnDestroy()
     {

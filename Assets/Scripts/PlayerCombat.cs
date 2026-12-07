@@ -8,6 +8,7 @@ public class PlayerCombat : MonoBehaviour
     public Transform throwPoint;
     public float throwForce = 15f;
     public int bombDamage = 10;
+    public float damageBoostMultiplier = 1f;
     public float explosionRadius = 5f;
     public float throwCooldown = 0.5f;
     float cooldownTimer = 0f;
@@ -137,7 +138,7 @@ public class PlayerCombat : MonoBehaviour
 
         //rb.AddForce(throwPoint.forward * throwForce, ForceMode.Impulse);
     }
-    void ThrowSingleBomb(GameObject prefab, float angle, float sideOffset, float damageMultiplier)
+    public void ThrowSingleBomb(GameObject prefab, float angle, float sideOffset, float damageMultiplier, float radialOffset = 0f)
     {
         Vector3 direction =
             Quaternion.AngleAxis(angle, Vector3.up) *
@@ -146,6 +147,13 @@ public class PlayerCombat : MonoBehaviour
         Vector3 spawnPosition =
             throwPoint.position +
             throwPoint.right * sideOffset;
+
+        if (radialOffset > 0f)
+        {
+            Vector3 horizontalDirection = new Vector3(direction.x, 0f, direction.z).normalized;
+
+            spawnPosition = new Vector3(transform.position.x, throwPoint.position.y, transform.position.z) + horizontalDirection * radialOffset;
+        }
 
         GameObject bomb = Instantiate(
             prefab,
@@ -158,8 +166,7 @@ public class PlayerCombat : MonoBehaviour
 
         if (bombController != null)
         {
-            bombController.damage =
-                Mathf.RoundToInt(bombDamage * damageMultiplier);
+            bombController.damage = Mathf.RoundToInt(bombDamage * damageMultiplier * damageBoostMultiplier);
 
             bombController.explodeRadius = explosionRadius;
         }
@@ -187,6 +194,22 @@ public class PlayerCombat : MonoBehaviour
             );
         }
     }
+
+    //public void ThrowAllDirections(int bombCount)
+    //{
+    //    if (bombPrefab == null || throwPoint == null)
+    //        return;
+
+    //    if (bombCount <= 0)
+    //        return;
+
+    //    for (int i = 0; i < bombCount; i++)
+    //    {
+    //        float angle = i * (360f / bombCount);
+
+    //        ThrowSingleBomb(bombPrefab, angle, 0f, 1f);
+    //    }
+    //}
     void OnDisable()
     {
         StopAllCoroutines();

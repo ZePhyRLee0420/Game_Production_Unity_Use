@@ -12,6 +12,7 @@ public class SkillManager : MonoBehaviour
     //skill aquired by player
     private List<SkillScript> skills = new();
     private int currentSkillIndex = 0;
+    [SerializeField] int maxSkills = 4;
 
     [SerializeField] SkillHUD skillHUD;
 
@@ -82,14 +83,26 @@ public class SkillManager : MonoBehaviour
             return;
         }
 
+        // Upgrade an owned skill
         if (skills.Contains(newSkill))
         {
             newSkill.LevelUpSkill();
-            Debug.Log(newSkill.SkillName + " Level Up! Lv." + newSkill.GetSkillLevel());
+
+            Debug.Log(newSkill.SkillName +
+                " Level Up! Lv." + newSkill.GetSkillLevel());
+
             ShowCurrentSkill();
             return;
         }
 
+        // Check the maximum number of skills
+        if (skills.Count >= maxSkills)
+        {
+            return;
+        }
+
+
+        // Unlock a new skill
         skills.Add(newSkill);
 
         Debug.Log("Skill Unlocked: " + newSkill.SkillName);
@@ -102,7 +115,17 @@ public class SkillManager : MonoBehaviour
     }
     public List<SkillScript> GetRandomSkills(int count)
     {
-        List<SkillScript> pool = new(allSkills);
+        List<SkillScript> pool;
+
+        // Only offer owned skills when the skill limit is reached
+        if (skills.Count >= maxSkills)
+        {
+            pool = new(skills);
+        }
+        else
+        {
+            pool = new(allSkills);
+        }
         List<SkillScript> result = new();
 
         while (result.Count < count && pool.Count > 0)
