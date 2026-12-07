@@ -50,7 +50,7 @@ public abstract class SkillScript : MonoBehaviour
 
     protected abstract void ActivateSkill();
 
-    public void LevelUpSkill()
+    public virtual void LevelUpSkill()
     {
         skillLevel++;
     }

@@ -2278,6 +2278,63 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1001 &1336713169
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: fb558298e660a704490586b70265fa87, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 256.06366
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fb558298e660a704490586b70265fa87, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.7208273
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fb558298e660a704490586b70265fa87, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 12.009809
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fb558298e660a704490586b70265fa87, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fb558298e660a704490586b70265fa87, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fb558298e660a704490586b70265fa87, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fb558298e660a704490586b70265fa87, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fb558298e660a704490586b70265fa87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fb558298e660a704490586b70265fa87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fb558298e660a704490586b70265fa87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fb558298e660a704490586b70265fa87, type: 3}
+      propertyPath: m_Name
+      value: Stage
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fb558298e660a704490586b70265fa87, type: 3}
 --- !u!1 &1506252252
 GameObject:
   m_ObjectHideFlags: 0
@@ -3678,7 +3735,14 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  skillPanel: {fileID: 0}
   statusAttackLevel: 0
+  upgradeIconManager: {fileID: 0}
+  maxHPIcon: {fileID: 0}
+  damageIcon: {fileID: 0}
+  moveSpeedIcon: {fileID: 0}
+  bombRadiusIcon: {fileID: 0}
+  expBoostIcon: {fileID: 0}
 --- !u!114 &2127975216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3774,6 +3838,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0193c73f4d98884cac7cdc5c62c38fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputHandler
+  moveValue: {x: 0, y: 0}
 --- !u!114 &2127975222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3808,6 +3873,9 @@ MonoBehaviour:
   bombDamage: 10
   explosionRadius: 5
   throwCooldown: 1
+  twinBombPrefab: {fileID: 0}
+  overdriveBombCount: 10
+  overdriveInterval: 0.1
 --- !u!114 &2127975224
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3822,6 +3890,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthController
   maxHP: 100
   currentHP: 0
+  damageSound: {fileID: 0}
 --- !u!136 &2127975225
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -12562,3 +12631,4 @@ SceneRoots:
   - {fileID: 8696390951516990331}
   - {fileID: 1050279868}
   - {fileID: 2127975228}
+  - {fileID: 1336713169}

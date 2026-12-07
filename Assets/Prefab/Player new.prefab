@@ -165,6 +165,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 28fdb631392f7d04fa9aa74227e449ed, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2306219377257849343}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 28fdb631392f7d04fa9aa74227e449ed, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6381625980349361310}
   m_SourcePrefab: {fileID: 100100000, guid: 28fdb631392f7d04fa9aa74227e449ed, type: 3}
 --- !u!4 &35870456698183546 stripped
 Transform:
@@ -373,11 +376,11 @@ MonoBehaviour:
   skillPanel: {fileID: 0}
   statusAttackLevel: 0
   upgradeIconManager: {fileID: 0}
-  maxHPIcon: {fileID: 21300000, guid: 9a6085a92f499ad42bf244607876e42e, type: 3}
-  damageIcon: {fileID: 21300000, guid: cff0386e1f5c50a4e9b4746f49fee910, type: 3}
-  moveSpeedIcon: {fileID: 21300000, guid: e09102e43b0435d41a84f4727e02da9b, type: 3}
-  bombRadiusIcon: {fileID: 21300000, guid: 7c553963e00b7444493d3e46a094c3a6, type: 3}
-  expBoostIcon: {fileID: 21300000, guid: 2655b57c81345ec499603c8539c5679d, type: 3}
+  maxHPIcon: {fileID: 21300000, guid: d32985eda56b8a244a691956c61bb173, type: 3}
+  damageIcon: {fileID: 21300000, guid: 0a6b2885e2039324f849886b2157e712, type: 3}
+  moveSpeedIcon: {fileID: 21300000, guid: 6805b2f0f17bf8b438067f42f1fe693f, type: 3}
+  bombRadiusIcon: {fileID: 21300000, guid: ab78a7a636c17da408aee2d5b9096a9e, type: 3}
+  expBoostIcon: {fileID: 21300000, guid: c00a08d075389924ca2ba7b34e14b26d, type: 3}
 --- !u!114 &814350420974912958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -391,11 +394,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TwinBombSkill
   skillName: Twin Bomb
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: 21300000, guid: 730e792626fe9b44bb281647a44a6946, type: 3}
   skillCooldown: 15
   skillUseSound: {fileID: 8300000, guid: 188f2833f35c6b04985b7fee2b9dcb8a, type: 3}
   skillUseErrorSound: {fileID: 8300000, guid: 6b1b235efa711004088625455f9e4e24, type: 3}
   duration: 10
+  effect: {fileID: 179268314795214903, guid: adef261ee7d270b4cae128b1a5252f86, type: 3}
 --- !u!114 &7702292007441014169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -412,7 +416,9 @@ MonoBehaviour:
   - {fileID: 814350420974912958}
   - {fileID: 5894783658079493811}
   - {fileID: 395081622227943239}
+  - {fileID: 6381625980349361310}
   skillNameText: {fileID: 0}
+  skillHUD: {fileID: 0}
   skillNextSound: {fileID: 8300000, guid: 05a6a7522720120489a0879439b7ec61, type: 3}
 --- !u!114 &5894783658079493811
 MonoBehaviour:
@@ -427,11 +433,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MitsumataSkill
   skillName: Trident
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: 21300000, guid: 349dfb91c11ecd1408947bcb2da0c5f5, type: 3}
   skillCooldown: 15
   skillUseSound: {fileID: 8300000, guid: 188f2833f35c6b04985b7fee2b9dcb8a, type: 3}
   skillUseErrorSound: {fileID: 8300000, guid: 6b1b235efa711004088625455f9e4e24, type: 3}
   duration: 5
+  effect: {fileID: 3422521409686454517, guid: c8004449a918ae2428d23db45f5e0c0e, type: 3}
 --- !u!114 &395081622227943239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -445,11 +452,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverdriveSkill
   skillName: Overdrive
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: 21300000, guid: 2d1752a32ddf47f4292e4653d49b4648, type: 3}
   skillCooldown: 15
   skillUseSound: {fileID: 8300000, guid: 188f2833f35c6b04985b7fee2b9dcb8a, type: 3}
   skillUseErrorSound: {fileID: 8300000, guid: 6b1b235efa711004088625455f9e4e24, type: 3}
   baseDuration: 5
+  effect: {fileID: 7643678594081463446, guid: e3ef4892ea148ba409ecdd0ea7d050cc, type: 3}
 --- !u!82 &4942167814630796246
 AudioSource:
   m_ObjectHideFlags: 0
@@ -559,3 +567,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4a5934d2b1c3f14fb03b84fa83de338, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationScript
+--- !u!114 &6381625980349361310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 807480588354012608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38cebafbf9ec21a47b2e83c3a9514738, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NoBlindSpotsSkill
+  skillName: NoBlindSpots
+  skillIcon: {fileID: 21300000, guid: 8fe49ddeae26fb34e88033bd004d1380, type: 3}
+  skillCooldown: 10
+  skillUseSound: {fileID: 8300000, guid: 188f2833f35c6b04985b7fee2b9dcb8a, type: 3}
+  skillUseErrorSound: {fileID: 8300000, guid: 6b1b235efa711004088625455f9e4e24, type: 3}
+  bombCount: 8
