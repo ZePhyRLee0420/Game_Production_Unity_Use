@@ -142,7 +142,7 @@ public class ZombieMove2 : MonoBehaviour
 
             if (agent.enabled)
             {
-                //agent.isStopped = true;
+                agent.isStopped = true;
             }
         }
 

@@ -23,7 +23,6 @@ public class Zombie2Health : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
         originalStatusObject = GameObject.Find("ZombieStatusOriginally");
         originallyStatus = originalStatusObject.GetComponent<Zombie2StatusOriginally>();
 
@@ -33,7 +32,6 @@ public class Zombie2Health : MonoBehaviour
         exp = originallyStatus.exp;
 
         player = GameObject.Find("Player");
-        //Debug.Log("Health" + currentHp);
 
         controller = GetComponent<ZombieMove2>();
 

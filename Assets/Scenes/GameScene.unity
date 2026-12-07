@@ -2515,7 +2515,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4293896421111452195, guid: 4dfc3842f585531429e343dad974417c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 906305008}
   m_SourcePrefab: {fileID: 100100000, guid: 4dfc3842f585531429e343dad974417c, type: 3}
 --- !u!1 &410087039
 GameObject:
@@ -2658,6 +2661,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightFollowScript
   target: {fileID: 9033437641085708899}
+--- !u!1 &424331691 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4293896421111452195, guid: 4dfc3842f585531429e343dad974417c, type: 3}
+  m_PrefabInstance: {fileID: 406284777}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &424408283
 GameObject:
   m_ObjectHideFlags: 0
@@ -4539,6 +4547,22 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 943184956969223648, guid: 4dfc3842f585531429e343dad974417c, type: 3}
   m_PrefabInstance: {fileID: 406284777}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &906305008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424331691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66cb0100e39e04c489fdf8e70936d0c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BigZombieStatusOriginally
+  power: 5
+  Hp: 70
+  exp: 1
+  speed: 2.5
 --- !u!1 &908751705
 GameObject:
   m_ObjectHideFlags: 0
@@ -18427,6 +18451,10 @@ PrefabInstance:
       propertyPath: zombie2
       value: 
       objectReference: {fileID: 2487451950306935085, guid: 80fc0cb05ebb5904da540c5e0934ca21, type: 3}
+    - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
+      propertyPath: bigZombie
+      value: 
+      objectReference: {fileID: 2311168322852974457, guid: 7433db2761d5e784d9089f28640919fc, type: 3}
     - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
       propertyPath: timerObject
       value: 

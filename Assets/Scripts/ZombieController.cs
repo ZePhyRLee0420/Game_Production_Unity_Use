@@ -146,7 +146,7 @@ public class ZombieController : MonoBehaviour
 
             if (agent.enabled)
             {
-                //agent.isStopped = true;
+                agent.isStopped = true;
             }
         }
 
