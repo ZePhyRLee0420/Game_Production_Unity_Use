@@ -1,0 +1,229 @@
+using UnityEngine;
+
+//大きいゾンビのステータス
+//スポーン時に参照
+public class BigZombieStatusOriginally : MonoBehaviour
+{
+    public int power = 5;
+    public int Hp = 70;
+    public float exp = 1f;
+    public float speed = 2.5f;
+
+    GameObject timerObject;
+
+    Timer timer;
+    int endressStatusUpinterval = 15;
+
+    int count = 0;
+
+    int b = 21;
+
+    int c = 6;
+
+    int intervalExp = 60;
+
+    int count2 = 0;
+
+    float currentTime = 0;
+
+    int endressStatusUpCount = 0;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        timerObject = GameObject.Find("Timer");
+        timer = timerObject.GetComponent<Timer>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        count = (int)timer.time / endressStatusUpinterval;
+        count2 = (int)timer.time / intervalExp;
+
+        currentTime = timer.time;
+
+        if (currentTime >= 30f && currentTime <= 60f)
+        {
+            SpownStatusUp1();
+        }
+
+        else if (currentTime >= 60f && currentTime <= 90f)
+        {
+            SpownStatusUp2();
+        }
+
+        else if (currentTime >= 90f && currentTime <= 120f)
+        {
+            SpownStatusUp3();
+        }
+
+        else if (currentTime >= 120f && currentTime <= 150f)
+        {
+            SpownStatusUp4();
+        }
+
+        else if (currentTime >= 150f && currentTime <= 180f)
+        {
+            SpownStatusUp5();
+        }
+
+        else if (currentTime >= 180f && currentTime <= 210f)
+        {
+            SpownStatusUp6();
+        }
+
+        else if (currentTime >= 210f && currentTime <= 240f)
+        {
+            SpownStatusUp7();
+        }
+
+        else if (currentTime >= 240f && currentTime <= 270f)
+        {
+            SpownStatusUp8();
+        }
+
+        else if (currentTime >= 270f && currentTime <= 300f)
+        {
+            SpownStatusUp9();
+        }
+
+        if (count == b)
+        {
+
+            SpownStatusUpEndress();
+
+            b++;
+        }
+
+        if (count2 == c)
+        {
+            expUpEndress();
+            c++;
+        }
+    }
+
+    //大きいゾンビの強化
+    //30～60秒のステータス
+    void SpownStatusUp1()
+    {
+        power = 8;
+
+        Hp = 140;
+
+        speed = 3f;
+
+        exp = 1f;
+    }
+
+    //60～90秒のステータス
+    void SpownStatusUp2()
+    {
+        power = 10;
+
+        Hp = 360;
+
+        speed = 3f;
+
+        exp = 1.5f;
+    }
+
+    //90～120秒のステータス
+    void SpownStatusUp3()
+    {
+        power = 13;
+
+        Hp = 600;
+
+        speed = 4f;
+
+        exp = 3f;
+    }
+
+    //120～150秒のステータス
+    void SpownStatusUp4()
+    {
+        power = 15;
+
+        Hp = 1200;
+
+        speed = 4f;
+
+        exp = 4f;
+    }
+
+    //150～180秒のステータス
+    void SpownStatusUp5()
+    {
+        power = 15;
+
+        Hp = 2000;
+
+        speed = 4.5f;
+
+        exp = 6f;
+    }
+
+    //180～210秒のステータス
+    void SpownStatusUp6()
+    {
+        power = 20;
+
+        Hp = 3000;
+
+        speed = 5f;
+
+        exp = 8f;
+    }
+
+    //210～240秒のステータス
+    void SpownStatusUp7()
+    {
+        power = 25;
+
+        Hp = 4000;
+
+        speed = 5f;
+
+        exp = 8f;
+    }
+
+    //240～270秒のステータス
+    void SpownStatusUp8()
+    {
+        power = 30;
+
+        Hp = 5000;
+
+        speed = 5.5f;
+
+        exp = 10f;
+    }
+
+    //270～300秒のステータス
+    void SpownStatusUp9()
+    {
+        power = 35;
+
+        Hp = 7000;
+
+        speed = 6f;
+
+        exp = 10f;
+    }
+
+    //300秒～ 15秒置きにHpと攻撃力強化
+    void SpownStatusUpEndress()
+    {
+        power += endressStatusUpCount * 5;
+        Hp += 1000 + endressStatusUpCount * 1000;
+        speed += 0.25f;
+
+        endressStatusUpCount++;
+    }
+
+    //300秒～　一分置きに経験値アップ
+    void expUpEndress()
+    {
+        exp += 2f;
+    }
+}

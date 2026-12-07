@@ -85,6 +85,12 @@ public class BombController : MonoBehaviour
                 enemy2.TakeDamage(damage);
             }
 
+            BigZombieHealth enemyBig = hit.GetComponent<BigZombieHealth>();
+
+            if (enemyBig != null)
+            {
+                enemyBig.TakeDamage(damage);
+            }
 
             BossHealth boss = hit.GetComponent<BossHealth>();
 

@@ -8,6 +8,8 @@ public class ZombieSpownerManager : MonoBehaviour
     [SerializeField] GameObject zombie;
     [SerializeField] GameObject zombie2;
 
+    [SerializeField] GameObject bigZombie;
+
     [SerializeField] GameObject timerObject;
 
     Timer timer;
@@ -44,6 +46,11 @@ public class ZombieSpownerManager : MonoBehaviour
     int zombie2SpownCount = 0;
 
     GameObject player;
+
+    bool bigZombieSpownStartFlag = false;
+    float bigZombieSpownInterbal = 30;
+
+    float bigZombieTime = 0.1f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -73,6 +80,23 @@ public class ZombieSpownerManager : MonoBehaviour
         if(timer.time >= 150)
         {
             zombie2SpownCount = ((int)timer.time + 30) / 60 - 2;
+        }
+
+        if(timer.time >= 90)
+        {
+            bigZombieSpownStartFlag = true;
+        }
+
+        
+
+        if (timer.time >= 300)
+        {
+            bigZombieSpownInterbal = 15;
+        }
+
+        if (bigZombieSpownStartFlag == true)
+        {
+            bigZombieTime -= Time.deltaTime;
         }
 
         var SpownerList = new List<(GameObject obj, float num)>();
@@ -118,6 +142,12 @@ public class ZombieSpownerManager : MonoBehaviour
                     else
                     {
                         Instantiate(zombie, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
+                    }
+
+                    if(bigZombieTime <= 0)
+                    {
+                        Instantiate(bigZombie, spownpoint.obj.transform.position, spownpoint.obj.transform.rotation);
+                        bigZombieTime = bigZombieSpownInterbal;
                     }
                 }
             }
