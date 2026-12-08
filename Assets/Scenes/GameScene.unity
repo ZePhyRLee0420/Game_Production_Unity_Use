@@ -20502,7 +20502,7 @@ PrefabInstance:
     - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
       propertyPath: zombie2
       value: 
-      objectReference: {fileID: 2487451950306935085, guid: 80fc0cb05ebb5904da540c5e0934ca21, type: 3}
+      objectReference: {fileID: 521621836733198363, guid: ccf20067973dce7498bf1f5b1a847b1e, type: 3}
     - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
       propertyPath: zombieL
       value: 
@@ -20510,7 +20510,7 @@ PrefabInstance:
     - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
       propertyPath: zombie2L
       value: 
-      objectReference: {fileID: 8896990393141571620, guid: 9a5fcd960f4953c4ea3c9558bf411ae3, type: 3}
+      objectReference: {fileID: 3069657028244927015, guid: d68195662b7d1bc4f89f64040983e7de, type: 3}
     - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
       propertyPath: bigZombie
       value: 
