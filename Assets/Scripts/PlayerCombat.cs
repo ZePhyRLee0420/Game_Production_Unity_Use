@@ -213,6 +213,7 @@ public class PlayerCombat : MonoBehaviour
     void OnDisable()
     {
         StopAllCoroutines();
+        bombPrefab.GetComponent<BombController>().explosionEffect.transform.localScale = new Vector3(400f, 400f, 400f);
         isBurstFiring = false;
     }
     void OnDestroy()

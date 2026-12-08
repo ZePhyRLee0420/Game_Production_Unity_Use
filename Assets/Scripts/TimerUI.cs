@@ -1,26 +1,38 @@
-using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TimerUI : MonoBehaviour
 {
-    TMP_Text TimeText;
-    [SerializeField]GameObject timerObject;
-    Timer timer;
+    [SerializeField] Sprite[] numberSprites;
+    [SerializeField] Image minTenImage;
+    [SerializeField] Image minOneImage;
+    [SerializeField] Image secTenImage;
+    [SerializeField] Image secOneImage;
+    [SerializeField] Timer time;
 
-    int TimeInt;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Update()
     {
-        TimeText = GetComponent<TMP_Text>();
-        TimeText.text = "Time:0";
-        timer = timerObject.GetComponent<Timer>();
+        UpdateTimer(time.time);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void UpdateTimer(float time)
     {
-        TimeInt = (int)timer.time;
+        var (minTen, minOne, secTen, secOne) = GetTimeComponents(time);
+        minTenImage.sprite = numberSprites[minTen];
+        minOneImage.sprite = numberSprites[minOne];
+        secTenImage.sprite = numberSprites[secTen];
+        secOneImage.sprite = numberSprites[secOne];
+    }
 
-        TimeText.text = "Time:" + TimeInt.ToString();
+    (int minTen, int minOne, int secTen, int secOne) GetTimeComponents(float time)
+    {
+        int totalSeconds = Mathf.FloorToInt(time);
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+        int minTen = minutes / 10;
+        int minOne = minutes % 10;
+        int secTen = seconds / 10;
+        int secOne = seconds % 10;
+        return (minTen, minOne, secTen, secOne);
     }
 }

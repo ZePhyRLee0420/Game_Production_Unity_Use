@@ -6,6 +6,9 @@ public class PlayerEXP : MonoBehaviour
     public int currentLevel = 1;
     public float EXPtoNextLevel = 10;
     public float EXPMultiplier = 1f;
+    [SerializeField] AudioClip levelUpSound;
+
+    AudioSource audioSource;
     PlayerHealth health;
     PlayerCombat damage;
 
@@ -19,6 +22,7 @@ public class PlayerEXP : MonoBehaviour
         health = GetComponent<PlayerHealth>();
         damage = GetComponent<PlayerCombat>();
         statusUpgradeController = GetComponent<StatusUpgradeController>();
+        audioSource = GetComponent<AudioSource>();
         Initiate();
     }
 
@@ -54,6 +58,8 @@ public class PlayerEXP : MonoBehaviour
         damage.bombDamage = 10 + ((currentLevel * currentLevel ) + ((statusUpgradeController.statusAttackLevel) * (statusUpgradeController.statusAttackLevel)));
 
         EXPtoNextLevel += 10;
+
+        audioSource.PlayOneShot(levelUpSound);
 
         OnLevelUp?.Invoke();
 
