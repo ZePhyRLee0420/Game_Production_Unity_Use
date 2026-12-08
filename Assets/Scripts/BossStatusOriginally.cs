@@ -4,7 +4,7 @@ public class BossStatusOriginally : MonoBehaviour
 {
     //初期ステータス
     public int power = 50;
-    public int  Hp = 1000;
+    public int  Hp = 2000;
     public float speed = 2.5f;
     //ここまで
 
@@ -72,7 +72,7 @@ public class BossStatusOriginally : MonoBehaviour
     {
         power = 70;
 
-        Hp = 4000;
+        Hp = 8000;
 
         speed = 3f;
     }
@@ -82,7 +82,7 @@ public class BossStatusOriginally : MonoBehaviour
     {
         power = 100;
 
-        Hp = 24000;
+        Hp = 32000;
 
         speed = 3.5f;
     }
@@ -103,7 +103,7 @@ public class BossStatusOriginally : MonoBehaviour
     {
         power = 170;
 
-        Hp = 250000;
+        Hp = 360000;
 
         speed = 5.5f;
     }
@@ -113,7 +113,7 @@ public class BossStatusOriginally : MonoBehaviour
     {
         power += 40;
 
-        Hp *= 2;
+        Hp *= 3;
 
         speed += 1f;
 
