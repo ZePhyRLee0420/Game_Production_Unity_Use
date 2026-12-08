@@ -18,6 +18,7 @@ public class StatusUpgradeController : MonoBehaviour
     public PlayerController playerController;
     public PlayerHealth playerHealth;
     public PlayerCombat playerCombat;
+    public GameObject bombPrefab;
     public PlayerInputHandler inputHandler;
     public PlayerCameraController cameraController;
     public GameObject upgradePanel;
@@ -122,6 +123,7 @@ public class StatusUpgradeController : MonoBehaviour
 
             case StatusUpgradeType.BombRadius:
                 playerCombat.explosionRadius += 0.15f;
+                bombPrefab.GetComponent<BombController>().explosionEffect.transform.localScale += new Vector3(15f, 15f, 15f);
 
                 upgradeIconManager.AddUpgrade(upgrade.ToString(), bombRadiusIcon);
                 break;
