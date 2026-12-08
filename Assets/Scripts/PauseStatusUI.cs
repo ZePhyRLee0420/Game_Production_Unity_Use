@@ -35,7 +35,9 @@ public class PauseStatusUI : MonoBehaviour
 
     void UpdateTime()
     {
-        timeText.text = Mathf.FloorToInt(timer.time).ToString();
+        int minutes = Mathf.FloorToInt(timer.time / 60);
+        int seconds = Mathf.FloorToInt(timer.time % 60);
+        timeText.text = $"{minutes:00}:{seconds:00}";
     }
     void UpdateSkillIcons()
     {
