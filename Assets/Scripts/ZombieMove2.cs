@@ -37,6 +37,7 @@ public class ZombieMove2 : MonoBehaviour
     Vector3 rota;
 
     float rotaSpeed = 120f;
+
     void Start()
     {
         originalStatusObject = GameObject.Find("ZombieStatusOriginally");
