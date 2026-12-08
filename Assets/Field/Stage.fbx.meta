@@ -3,7 +3,47 @@ guid: fb558298e660a704490586b70265fa87
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Field
+    second: {fileID: 2100000, guid: 6aa49e0ab9415254188790c3b8d5f6bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Kaidan
+    second: {fileID: 2100000, guid: 3ea1c501e164c7a4eba356ec9e35b880, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sekihi
+    second: {fileID: 2100000, guid: 7cdfba9dee7b76f4f9cd45743f8656ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tesuri
+    second: {fileID: 2100000, guid: c88b9c1b54c6d3c43968882cdf26398d, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Field_openPBR_shader1_BaseColor
+    second: {fileID: 2800000, guid: 71abd9ca8fb690f4d8c4be6933e6ed37, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Stage_Kaidan_Toudai_BaseColor
+    second: {fileID: 2800000, guid: 35dde7d082b57214c97edef8885bd27f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Stage_Tesuri_openPBR_shader1_BaseColor
+    second: {fileID: 2800000, guid: eb3d2afd982fe0f459e900234755023a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: sekihi_openPBR_shader1_BaseColor
+    second: {fileID: 2800000, guid: 0c0820ba3047c1b4a9fb31af76aeb89b, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
