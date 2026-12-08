@@ -106,7 +106,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //30～60秒のステータス
     void SpownStatusUp1()
     {
-        power = 8;
+        power = 20;
 
         Hp = 140;
 
@@ -118,7 +118,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //60～90秒のステータス
     void SpownStatusUp2()
     {
-        power = 10;
+        power = 30;
 
         Hp = 360;
 
@@ -130,9 +130,9 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //90～120秒のステータス
     void SpownStatusUp3()
     {
-        power = 13;
+        power = 40;
 
-        Hp = 600;
+        Hp = 1000;
 
         speed = 4f;
 
@@ -142,9 +142,9 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //120～150秒のステータス
     void SpownStatusUp4()
     {
-        power = 15;
+        power = 50;
 
-        Hp = 1200;
+        Hp = 3000;
 
         speed = 4f;
 
@@ -154,9 +154,9 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //150～180秒のステータス
     void SpownStatusUp5()
     {
-        power = 15;
+        power = 60;
 
-        Hp = 2000;
+        Hp = 4000;
 
         speed = 4.5f;
 
@@ -166,9 +166,9 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //180～210秒のステータス
     void SpownStatusUp6()
     {
-        power = 20;
+        power = 70;
 
-        Hp = 3000;
+        Hp = 10000;
 
         speed = 5f;
 
@@ -178,9 +178,9 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //210～240秒のステータス
     void SpownStatusUp7()
     {
-        power = 25;
+        power = 80;
 
-        Hp = 4000;
+        Hp = 13000;
 
         speed = 5f;
 
@@ -190,9 +190,9 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //240～270秒のステータス
     void SpownStatusUp8()
     {
-        power = 30;
+        power = 90;
 
-        Hp = 5000;
+        Hp = 60000;
 
         speed = 5.5f;
 
@@ -202,9 +202,9 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //270～300秒のステータス
     void SpownStatusUp9()
     {
-        power = 35;
+        power = 100;
 
-        Hp = 7000;
+        Hp = 70000;
 
         speed = 6f;
 
@@ -214,8 +214,8 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //300秒～ 15秒置きにHpと攻撃力強化
     void SpownStatusUpEndress()
     {
-        power += endressStatusUpCount * 5;
-        Hp += 2000 + endressStatusUpCount * 1000;
+        power += endressStatusUpCount * 10;
+        Hp *= 2;
         speed += 0.25f;
 
         endressStatusUpCount++;
