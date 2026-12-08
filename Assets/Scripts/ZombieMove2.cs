@@ -15,7 +15,7 @@ public class ZombieMove2 : MonoBehaviour
 
     bool attackFlag = false;
 
-    float attackDistance = 3.23f;
+    float attackDistance = 2.9f;
 
     float attackTime = 0;
 
@@ -59,7 +59,7 @@ public class ZombieMove2 : MonoBehaviour
 
         float randomTime = Random.Range(0f, 1f);
 
-        m_animator.Play("walk", 0, randomTime);
+        //m_animator.Play("walk", 0, randomTime);
 
         m_animator.speed = Random.Range(0.9f, 1.1f);
 
