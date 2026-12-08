@@ -10,6 +10,11 @@ public class ZombieSpownerManager : MonoBehaviour
 
     [SerializeField] GameObject bigZombie;
 
+    [SerializeField] GameObject zombieL;
+    [SerializeField] GameObject zombie2L;
+
+    [SerializeField] GameObject bigZombieL;
+
     [SerializeField] GameObject timerObject;
 
     Timer timer;
@@ -135,18 +140,48 @@ public class ZombieSpownerManager : MonoBehaviour
 
                     if(zombie2SpownCount > 0)
                     {
-                        Instantiate(zombie2, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
+                        int r = UnityEngine.Random.Range(0,2);
+
+                        if(r == 1)
+                        {
+                            Instantiate(zombie2, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
+                        }
+
+                        else
+                        {
+                            Instantiate(zombie2L, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
+                        }
+
                         zombie2SpownCount--;
                     }
 
                     else
                     {
-                        Instantiate(zombie, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
+                        int r = UnityEngine.Random.Range(0, 2);
+                        if(r == 1)
+                        {
+                            Instantiate(zombie, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
+                        }
+
+                        else
+                        {
+                            Instantiate(zombieL, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
+                        }
                     }
 
                     if(bigZombieTime <= 0)
                     {
-                        Instantiate(bigZombie, spownpoint.obj.transform.position, spownpoint.obj.transform.rotation);
+                        int r = UnityEngine.Random.Range(0, 2);
+                        if (r == 1)
+                        {
+                            Instantiate(bigZombie, spownpoint.obj.transform.position, spownpoint.obj.transform.rotation);
+                        }
+
+                        else
+                        {
+                            Instantiate(bigZombieL, spownpoint.obj.transform.position, spownpoint.obj.transform.rotation);
+                        }
+
                         bigZombieTime = bigZombieSpownInterbal;
                     }
                 }
