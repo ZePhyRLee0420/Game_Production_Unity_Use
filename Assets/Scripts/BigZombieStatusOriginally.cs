@@ -215,7 +215,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
     void SpownStatusUpEndress()
     {
         power += endressStatusUpCount * 5;
-        Hp += 1000 + endressStatusUpCount * 1000;
+        Hp += 2000 + endressStatusUpCount * 1000;
         speed += 0.25f;
 
         endressStatusUpCount++;

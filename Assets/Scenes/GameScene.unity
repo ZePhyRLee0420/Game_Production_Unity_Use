@@ -18452,9 +18452,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2487451950306935085, guid: 80fc0cb05ebb5904da540c5e0934ca21, type: 3}
     - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
+      propertyPath: zombieL
+      value: 
+      objectReference: {fileID: 3451910604880427288, guid: fd71622d0c714a6479a769dd93928d67, type: 3}
+    - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
+      propertyPath: zombie2L
+      value: 
+      objectReference: {fileID: 8896990393141571620, guid: 9a5fcd960f4953c4ea3c9558bf411ae3, type: 3}
+    - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
       propertyPath: bigZombie
       value: 
       objectReference: {fileID: 2311168322852974457, guid: 7433db2761d5e784d9089f28640919fc, type: 3}
+    - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
+      propertyPath: bigZombieL
+      value: 
+      objectReference: {fileID: 5515155883930051347, guid: 2967e571dc06fca4eb2e38595d37142a, type: 3}
     - target: {fileID: 2342868579126848831, guid: 7adf6798124c5dc48ac8e8d9ae75dbfc, type: 3}
       propertyPath: timerObject
       value: 
