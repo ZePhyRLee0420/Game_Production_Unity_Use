@@ -20,6 +20,8 @@ public class resultTime : MonoBehaviour
             num = (int)SaveData.instance.time;
         }
 
-        TimeText.text = "Survival Time\n" + num;
+        int minutes = Mathf.FloorToInt(num / 60);
+        int seconds = Mathf.FloorToInt(num % 60);
+        TimeText.text = $"{minutes:00}:{seconds:00}";
     }
 }
