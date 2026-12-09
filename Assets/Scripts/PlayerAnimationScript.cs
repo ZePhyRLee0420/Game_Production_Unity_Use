@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerAnimationScript : MonoBehaviour
 {
     Animator m_Animator;
+    CharacterController agent;
     PlayerInputHandler playerInputHandler;
     PlayerDashController dashController;
 
@@ -14,6 +15,7 @@ public class PlayerAnimationScript : MonoBehaviour
     void Start()
     {
         m_Animator = GetComponent<Animator>();
+        agent = GetComponent<CharacterController>();
         playerInputHandler = GetComponent<PlayerInputHandler>();
         dashController = GetComponent<PlayerDashController>();
 
@@ -61,7 +63,10 @@ public class PlayerAnimationScript : MonoBehaviour
 
     void HandleJump()
     {
-        m_Animator.SetTrigger("Jump");
+        if(agent.isGrounded)
+        {
+            m_Animator.SetTrigger("Jump");
+        }
     }
     void HandleDashStart()
     {

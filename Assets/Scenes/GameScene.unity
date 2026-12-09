@@ -21698,6 +21698,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 814350420974912958, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
+      propertyPath: effect
+      value: 
+      objectReference: {fileID: 2976646829419840329, guid: 55a832329a015c24daf8733b1838740c, type: 3}
     - target: {fileID: 2601443918289491288, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
       propertyPath: cameraPoint
       value: 

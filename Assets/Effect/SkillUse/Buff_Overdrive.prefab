@@ -8,9 +8,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6615332448509105041, guid: f5f6c56918ca9a54fb2776bc81b4cab4, type: 3}
+      propertyPath: width
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8091695941298166819, guid: f5f6c56918ca9a54fb2776bc81b4cab4, type: 3}
       propertyPath: m_Name
-      value: Buff_VFX_Line
+      value: Buff_Overdrive
       objectReference: {fileID: 0}
     - target: {fileID: 8986865726110972556, guid: f5f6c56918ca9a54fb2776bc81b4cab4, type: 3}
       propertyPath: m_LocalPosition.x
