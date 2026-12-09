@@ -53,7 +53,7 @@ public class ZombieSpownerManager : MonoBehaviour
     GameObject player;
 
     bool bigZombieSpownStartFlag = false;
-    float bigZombieSpownInterbal = 30;
+    float bigZombieSpownInterbal = 60;
 
     float bigZombieTime = 0.1f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -96,7 +96,7 @@ public class ZombieSpownerManager : MonoBehaviour
 
         if (timer.time >= 300)
         {
-            bigZombieSpownInterbal = 15;
+            bigZombieSpownInterbal = 30;
         }
 
         if (bigZombieSpownStartFlag == true)
