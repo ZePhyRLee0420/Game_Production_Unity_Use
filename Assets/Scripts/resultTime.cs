@@ -22,6 +22,6 @@ public class resultTime : MonoBehaviour
 
         int minutes = Mathf.FloorToInt(num / 60);
         int seconds = Mathf.FloorToInt(num % 60);
-        TimeText.text = $"{minutes:00}:{seconds:00}";
+        TimeText.text = $"Time\n{minutes:00}:{seconds:00}";
     }
 }
