@@ -24,6 +24,7 @@ public class BossHealth : MonoBehaviour
 
     float dieTime = 1.5f;
 
+    Collider col;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -52,6 +53,7 @@ public class BossHealth : MonoBehaviour
 
         SkillPanelActivate = GameObject.Find("SkillPanelActivate");
         SkillPanelActivateScript = SkillPanelActivate.GetComponent<SkillPanelActivate>();
+        col = GetComponent<Collider>();
     }
 
     // Update is called once per frame
@@ -59,9 +61,10 @@ public class BossHealth : MonoBehaviour
     {
         //Debug.Log("Boss HP: " + currentHp);
 
-        if (currentHp <= 0)
+        if (currentHp <= 0 && dieFlag == false)
         {
             dieFlag = true;
+            col.enabled = false;
         }
 
         if(dieFlag == true)
