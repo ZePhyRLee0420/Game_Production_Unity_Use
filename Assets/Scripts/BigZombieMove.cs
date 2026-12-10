@@ -36,6 +36,10 @@ public class BigZombieMove : MonoBehaviour
     Vector3 rota;
 
     float rotaSpeed = 120f;
+
+    GameObject searchAreaobj;
+
+    SearchArea searchArea;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -67,6 +71,9 @@ public class BigZombieMove : MonoBehaviour
         zombieHeaith = GetComponent<BigZombieHealth>();
 
         rota = new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), Random.Range(-1f, 1f));
+
+        searchAreaobj = transform.Find("SearchArea").gameObject;
+        searchArea = searchAreaobj.GetComponent<SearchArea>();
     }
 
     // Update is called once per frame
@@ -79,6 +86,12 @@ public class BigZombieMove : MonoBehaviour
         if (attackFlag == false)
         {
             if (distance <= attackDistance && PlayerForward() == true)
+            {
+                attackFlag = true;
+                m_animator.Play("Attack", 0, 0f);
+            }
+
+            else if (searchArea.playerTouch == true)
             {
                 attackFlag = true;
                 m_animator.Play("Attack", 0, 0f);

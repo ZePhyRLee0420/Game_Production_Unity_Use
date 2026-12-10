@@ -15,7 +15,7 @@ public class ZombieMove2 : MonoBehaviour
 
     bool attackFlag = false;
 
-    float attackDistance = 2.9f;
+    float attackDistance = 2.3f;
 
     float attackTime = 0;
 
@@ -37,6 +37,10 @@ public class ZombieMove2 : MonoBehaviour
     Vector3 rota;
 
     float rotaSpeed = 120f;
+
+    GameObject searchAreaobj;
+
+    SearchArea searchArea;
 
     void Start()
     {
@@ -67,6 +71,9 @@ public class ZombieMove2 : MonoBehaviour
         zombieHeaith = GetComponent<Zombie2Health>();
 
         rota = new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), Random.Range(-1f, 1f));
+
+        searchAreaobj = transform.Find("SearchArea").gameObject;
+        searchArea = searchAreaobj.GetComponent<SearchArea>();
     }
 
     // Update is called once per frame
@@ -79,6 +86,12 @@ public class ZombieMove2 : MonoBehaviour
         if (attackFlag == false)
         {
             if (distance <= attackDistance && PlayerForward() == true)
+            {
+                attackFlag = true;
+                m_animator.Play("Attack", 0, 0f);
+            }
+
+            else if (searchArea.playerTouch == true)
             {
                 attackFlag = true;
                 m_animator.Play("Attack", 0, 0f);
