@@ -116,7 +116,7 @@ public class StatusUpgradeController : MonoBehaviour
                 break;
 
             case StatusUpgradeType.MoveSpeed:
-                playerController.moveSpeed += 0.6f;
+                playerController.moveSpeed += 0.5f;
 
                 upgradeIconManager.AddUpgrade(upgrade.ToString(), moveSpeedIcon);
                 break;

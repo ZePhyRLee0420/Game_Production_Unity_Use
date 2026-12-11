@@ -214,8 +214,8 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //300秒～ 15秒置きにHpと攻撃力強化
     void SpownStatusUpEndress()
     {
-        power += endressStatusUpCount * 10;
-        Hp += 35000 * endressStatusUpCount;
+        power += endressStatusUpCount * 3;
+        Hp += 12000 * endressStatusUpCount;
         speed += 0.25f;
 
         endressStatusUpCount++;

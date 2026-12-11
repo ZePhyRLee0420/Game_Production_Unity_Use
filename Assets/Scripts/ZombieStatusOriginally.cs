@@ -247,9 +247,9 @@ public class ZombieStatusOriginally : MonoBehaviour
     //300秒～ 15秒置きにHpと攻撃力強化
     void SpownStatusUpEndress()
     {
-        power +=endressStatusUpCount * 10;
+        power +=endressStatusUpCount * 7;
         Hp +=endressStatusUpCount * 100;
-        speed += 0.75f;
+        speed += 1.25f;
 
         endressStatusUpCount++;
     }

@@ -113,9 +113,9 @@ public class BossStatusOriginally : MonoBehaviour
     {
         power += 40;
 
-        Hp += 180000 * LoopCount;
+        Hp += 225000 * LoopCount;
 
-        speed += 0.5f;
+        speed += 1f;
 
         LoopCount++;
     }
