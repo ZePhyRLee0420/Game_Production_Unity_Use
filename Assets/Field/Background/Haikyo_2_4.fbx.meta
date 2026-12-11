@@ -3,7 +3,22 @@ guid: abfec198a062e5446ba1da490983d0ca
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: gareki1
+    second: {fileID: 2100000, guid: 7b3267ad6651f7a4f9ebaa25a3bad94e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lambert5
+    second: {fileID: 2100000, guid: a2f65daf3292abd41bf50793a93b8857, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: haikyo3_Base_color
+    second: {fileID: 2800000, guid: f56767df15e5c144fb625f886caca4fe, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

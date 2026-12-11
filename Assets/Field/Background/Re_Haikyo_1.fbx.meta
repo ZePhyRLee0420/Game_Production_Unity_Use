@@ -3,7 +3,17 @@ guid: 4c070daf650eff047b140f303f8f6e73
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lambert3
+    second: {fileID: 2100000, guid: 3c420ccafa0366a4483a8671d2a55abb, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: openPBR_shader1_Base_color
+    second: {fileID: 2800000, guid: 0ba7d863c8ef4bf448fd3b34927818e3, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
