@@ -3,7 +3,17 @@ guid: 2a1c32f161e1df24e9c65918aadde772
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BGOTreeTexture
+    second: {fileID: 2100000, guid: 186e7bd8dd4f0f54597f071a7d3ccc4d, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: BGOtreeUV_openPBR_shader1_BaseColor
+    second: {fileID: 2800000, guid: 3c513881a3fcf214aa9cdad9b1fc7a30, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
