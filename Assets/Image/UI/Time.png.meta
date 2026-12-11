@@ -105,15 +105,15 @@ TextureImporter:
         width: 2700
         height: 4096
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d98934abf8591043827679b195516e0
-      internalID: 126271813
+      spriteID: 0cfe65aa25d827048b865f51c81cfb5a
+      internalID: -1006296794
       vertices: []
       indices: 
       edges: []
@@ -122,7 +122,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: d0a26bb2a327b444a90847d21b751e1c
     internalID: 0
     vertices: []
     indices: 
@@ -132,7 +132,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Time_0: 126271813
+      Time_0: -1006296794
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

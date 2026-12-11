@@ -25,8 +25,8 @@ public class PlayerJumpController : MonoBehaviour
         if (jumpRequested)
         {
             Jump();
-            jumpRequested = false;
         }
+        jumpRequested = false;
     }
     void RequestJump()
     {
