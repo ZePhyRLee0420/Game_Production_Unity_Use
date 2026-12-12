@@ -20,9 +20,9 @@ public class BossSpawner : MonoBehaviour
 
     [SerializeField] GameObject bossUI;
 
-    float abc = 0;
+    float UItime = 0;
 
-    bool flag = false;
+    bool UIFlag = false;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -34,6 +34,7 @@ public class BossSpawner : MonoBehaviour
 
         BossManager = GameObject.Find("BossManager");
         bossStatusOriginally = BossManager.GetComponent<BossStatusOriginally>();
+        bossUI.SetActive(false);
     }
 
     // Update is called once per frame
@@ -44,22 +45,22 @@ public class BossSpawner : MonoBehaviour
         if(a == b)
         {
             Instantiate(Boss, transform.position, transform.rotation);
-            flag = true;
+            UIFlag = true;
             bossUI.SetActive(true);
             bossStatusOriginally.statusUpFlag = true;
             b++;
         }
 
-        if(flag == true)
+        if(UIFlag == true)
         {
-            abc += Time.deltaTime;
+            UItime += Time.deltaTime;
         }
 
-        if(abc >= 2)
+        if(UItime >= 2)
         {
             bossUI.SetActive (false);
-            abc = 0;
-            flag = false;
+            UItime = 0;
+            UIFlag = false;
         }
 
     }
