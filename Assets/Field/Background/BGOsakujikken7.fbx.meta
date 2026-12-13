@@ -3,7 +3,17 @@ guid: d54db48490ac25544a262a5521181680
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BGOsaku
+    second: {fileID: 2100000, guid: 01fb3f0451016a149a5dd23c705eae14, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: BGOsakuUV_openPBR_shader1_BaseColor
+    second: {fileID: 2800000, guid: 4251a81b918ace74ebde119bedea6aa8, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
