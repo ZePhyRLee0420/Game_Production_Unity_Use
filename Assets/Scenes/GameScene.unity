@@ -13061,6 +13061,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9160644576326081477, guid: b1abcdc3b2de6a34fa013d7cc24ad6b7, type: 3}
+      propertyPath: TridentImage
+      value: 
+      objectReference: {fileID: 21300000, guid: 30f28276d0b568345a42c5e9f13c632c, type: 3}
+    - target: {fileID: 9160644576326081477, guid: b1abcdc3b2de6a34fa013d7cc24ad6b7, type: 3}
       propertyPath: inputHandler
       value: 
       objectReference: {fileID: 9033437641085708900}
@@ -13073,17 +13077,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2103636579}
     - target: {fileID: 9160644576326081477, guid: b1abcdc3b2de6a34fa013d7cc24ad6b7, type: 3}
+      propertyPath: TwinBombImage
+      value: 
+      objectReference: {fileID: 21300000, guid: 743924d42d458454a94456ca4e6839ef, type: 3}
+    - target: {fileID: 9160644576326081477, guid: b1abcdc3b2de6a34fa013d7cc24ad6b7, type: 3}
       propertyPath: GunpowderImage
       value: 
-      objectReference: {fileID: 21300000, guid: fd6bbaf5dd41a2f42986e8f3c098a4c4, type: 3}
+      objectReference: {fileID: 21300000, guid: 1853fe9a426162549913332fd07aa230, type: 3}
     - target: {fileID: 9160644576326081477, guid: b1abcdc3b2de6a34fa013d7cc24ad6b7, type: 3}
       propertyPath: OkimiyageImage
       value: 
-      objectReference: {fileID: 21300000, guid: 9205aa62b139c3840aa7d59d0f5f1f9e, type: 3}
+      objectReference: {fileID: 21300000, guid: 568978767d1da00438dbfe62919d9c54, type: 3}
     - target: {fileID: 9160644576326081477, guid: b1abcdc3b2de6a34fa013d7cc24ad6b7, type: 3}
       propertyPath: NoBlindSpotsImage
       value: 
-      objectReference: {fileID: 21300000, guid: 30a8ceb2d6aa7054a8d738237e1968b3, type: 3}
+      objectReference: {fileID: 21300000, guid: e357611897d7b5543b2db66aad92b86d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -22724,7 +22732,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8315737602630738694, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8613588785768294434, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
       propertyPath: m_AnchorMax.x
