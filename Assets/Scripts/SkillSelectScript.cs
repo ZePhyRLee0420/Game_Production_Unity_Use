@@ -22,6 +22,7 @@ public class SkillSelectScript : MonoBehaviour
     [SerializeField] Sprite NoBlindSpotsImage;
     [SerializeField] Sprite OkimiyageImage;
     [SerializeField] Sprite GunpowderImage;
+    [SerializeField] Sprite ChainBombImage;
 
     void OnEnable()
     {
@@ -103,6 +104,10 @@ public class SkillSelectScript : MonoBehaviour
             else if (skill.SkillName == "Gunpowder")
             {
                 image.sprite = GunpowderImage;
+            }
+            else if (skill.SkillName == "Chain Bomb")
+            {
+                image.sprite = ChainBombImage;
             }
             //ここまで変更した
 

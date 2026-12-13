@@ -23218,7 +23218,7 @@ PrefabInstance:
       objectReference: {fileID: 590270963}
     - target: {fileID: 7702292007441014169, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
       propertyPath: allSkills.Array.size
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7702292007441014169, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
       propertyPath: 'allSkills.Array.data[4]'
@@ -23228,6 +23228,10 @@ PrefabInstance:
       propertyPath: 'allSkills.Array.data[5]'
       value: 
       objectReference: {fileID: 9033437641085708920}
+    - target: {fileID: 7702292007441014169, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
+      propertyPath: 'allSkills.Array.data[6]'
+      value: 
+      objectReference: {fileID: 9033437641085708921}
     - target: {fileID: 8145243284767935165, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
       propertyPath: explosionRadius
       value: 4
@@ -23246,6 +23250,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 807480588354012608, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9033437641085708920}
+    - targetCorrespondingSourceObject: {fileID: 807480588354012608, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9033437641085708921}
   m_SourcePrefab: {fileID: 100100000, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
 --- !u!4 &9033437641085708899 stripped
 Transform:
@@ -23347,6 +23354,28 @@ MonoBehaviour:
   skillUseErrorSound: {fileID: 8300000, guid: 6b1b235efa711004088625455f9e4e24, type: 3}
   effect: {fileID: 8038011524810124554, guid: 7b6c7f3571d1f5a4c83a9f2f325e0c1f, type: 3}
   duration: 2.5
+--- !u!114 &9033437641085708921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305963029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e369f28b4b14b034887f1d900a973bd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChainBombSkill
+  skillName: Chain Bomb
+  skillIcon: {fileID: 21300000, guid: 688669d956aee48438b8eaed7b98d4a6, type: 3}
+  skillCooldown: 15
+  skillUseSound: {fileID: 8300000, guid: 188f2833f35c6b04985b7fee2b9dcb8a, type: 3}
+  skillUseErrorSound: {fileID: 8300000, guid: 6b1b235efa711004088625455f9e4e24, type: 3}
+  effect: {fileID: 2263186201295833077, guid: c9919dcbbf2566443ab80c60960bab8a, type: 3}
+  duration: 2
+  spawnHeight: 1
+  spawnRadius: 0.5
+  splitForce: 5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
