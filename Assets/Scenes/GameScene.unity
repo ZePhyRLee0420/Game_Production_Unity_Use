@@ -5405,6 +5405,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2a1c32f161e1df24e9c65918aadde772, type: 3}
   m_PrefabInstance: {fileID: 543426768}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &562671965 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7105336202119628317, guid: 5bfa7721096993d4490e3d3fe6f9f68e, type: 3}
+  m_PrefabInstance: {fileID: 1602581926}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &562671968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 562671965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dde7ed8ae7a883c4d89ba3754366b7e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossSpownUISound
+  audioClip: {fileID: 8300000, guid: 5591f077ace492349bd100d399bd582a, type: 3}
+  sound: 0
 --- !u!1 &565713493 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7351573334567665723, guid: abfec198a062e5446ba1da490983d0ca, type: 3}
@@ -11840,6 +11859,10 @@ PrefabInstance:
       propertyPath: timerObject
       value: 
       objectReference: {fileID: 1743465503}
+    - target: {fileID: 2355468681329089798, guid: b7399cb3278879c4492df3adc8b2c190, type: 3}
+      propertyPath: bossSpownUISoundObj
+      value: 
+      objectReference: {fileID: 562671965}
     - target: {fileID: 7342236660734864413, guid: b7399cb3278879c4492df3adc8b2c190, type: 3}
       propertyPath: m_Name
       value: BossSpawner
@@ -16786,13 +16809,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 9033437641085708899}
     - target: {fileID: 4053592498372478626, guid: 5bfa7721096993d4490e3d3fe6f9f68e, type: 3}
-      propertyPath: Loop
-      value: 1
+      propertyPath: m_Volume
+      value: 0.3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7105336202119628317, guid: 5bfa7721096993d4490e3d3fe6f9f68e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 562671968}
   m_SourcePrefab: {fileID: 100100000, guid: 5bfa7721096993d4490e3d3fe6f9f68e, type: 3}
 --- !u!1 &1609085832
 GameObject:
@@ -23366,8 +23392,8 @@ SceneRoots:
   - {fileID: 323467766}
   - {fileID: 805656776}
   - {fileID: 2479679989068855310}
-  - {fileID: 1468892132}
   - {fileID: 4009619543050087104}
+  - {fileID: 1468892132}
   - {fileID: 1960415467645624820}
   - {fileID: 3245190069701978716}
   - {fileID: 928493417}

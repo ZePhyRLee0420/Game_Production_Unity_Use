@@ -24,6 +24,9 @@ public class BossSpawner : MonoBehaviour
 
     bool UIFlag = false;
 
+    [SerializeField] GameObject bossSpownUISoundObj;
+
+    BossSpownUISound bossSpownUISound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,6 +38,8 @@ public class BossSpawner : MonoBehaviour
         BossManager = GameObject.Find("BossManager");
         bossStatusOriginally = BossManager.GetComponent<BossStatusOriginally>();
         bossUI.SetActive(false);
+
+        bossSpownUISound = bossSpownUISoundObj.GetComponent<BossSpownUISound>();
     }
 
     // Update is called once per frame
@@ -48,6 +53,7 @@ public class BossSpawner : MonoBehaviour
             UIFlag = true;
             bossUI.SetActive(true);
             bossStatusOriginally.statusUpFlag = true;
+            bossSpownUISound.sound = true;
             b++;
         }
 
