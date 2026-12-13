@@ -149,7 +149,7 @@ public class StartButtonScript : MonoBehaviour
         if (isAnimating || !isMainMenu)
             return;
 
-        SceneManager.LoadScene("GameScene");
+        SceneManager.LoadScene("StartComicScene");
     }
 
     public void Options()
