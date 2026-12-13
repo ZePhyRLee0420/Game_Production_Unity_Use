@@ -3,6 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class Goal : MonoBehaviour
 {
+    [SerializeField]
+    SceneTransition sceneTransition;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -19,7 +21,9 @@ public class Goal : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            SceneManager.LoadScene("ResultScene");
+            Time.timeScale = 0f;
+
+            sceneTransition.FadeToScene("ResultScene");
         }
     }
 }
