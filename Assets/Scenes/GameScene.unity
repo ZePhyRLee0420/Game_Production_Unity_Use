@@ -22222,6 +22222,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5035473198365024727, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
+      propertyPath: m_Navigation.m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5035473198365024727, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 7635679463300520978}
