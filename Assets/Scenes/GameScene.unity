@@ -13103,6 +13103,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 13a6d6f70657afc4a93d02d9a6af4250, type: 3}
   m_PrefabInstance: {fileID: 1228651260}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1232805247 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 518853030783873315, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
+  m_PrefabInstance: {fileID: 4553199446926751622}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1233087474
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22511,7 +22516,7 @@ PrefabInstance:
     - target: {fileID: 6670244098284346165, guid: 23c92532961a85649893199aedc45dfc, type: 3}
       propertyPath: resumeButton
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1232805247}
     - target: {fileID: 6670244098284346165, guid: 23c92532961a85649893199aedc45dfc, type: 3}
       propertyPath: upgradePanel
       value: 
