@@ -7,12 +7,14 @@ public class PlayerHealth : MonoBehaviour
     public float currentHP;
 
     private bool isInvincible = false;
+    bool isDead = false;
 
     //float pushPower = 2f;
 
     PlayerDashController playerDash;
     AudioSource audioSource;
     [SerializeField] AudioClip damageSound;
+    [SerializeField] SceneTransition sceneTransition;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -35,14 +37,20 @@ public class PlayerHealth : MonoBehaviour
     //死亡時の処理
     void Die()
     {
-        //Destroy(gameObject);
-        SceneManager.LoadScene("ResultScene");
+        if (isDead)
+            return;
+
+        isDead = true;
+
+        Time.timeScale = 0f;
+
+        sceneTransition.FadeToScene("ResultScene");
     }
 
     //ダメージ処理
     public void takeDamage(int value)
     {
-        if (isInvincible)
+        if (isInvincible || isDead)
         {
             return;
         }
