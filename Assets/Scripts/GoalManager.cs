@@ -43,7 +43,7 @@ public class GoalManager : MonoBehaviour
                 goal300.SetActive(false);
             }
 
-            if (goalUI600.activeSelf == false && flag == false)
+            if (goalUI600.activeSelf == false)
             {
                 goalUI600.SetActive(true);
             }
