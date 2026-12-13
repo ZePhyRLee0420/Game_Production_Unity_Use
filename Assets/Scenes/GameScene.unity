@@ -22462,19 +22462,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 73b7c96d0154b314a9813a84a604c84a, type: 3}
---- !u!114 &4432182787445692244
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7722406480148112289}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc39556ca4b4166408e6d3ada1540163, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Goal
-  sceneTransition: {fileID: 943097230}
 --- !u!33 &4460675381143107735
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -23000,7 +22987,7 @@ GameObject:
   - component: {fileID: 2182819491598436474}
   - component: {fileID: 2450614532850689265}
   - component: {fileID: 5924836176709192707}
-  - component: {fileID: 4432182787445692244}
+  - component: {fileID: 7722406480148112290}
   m_Layer: 0
   m_Name: GoalArea
   m_TagString: Untagged
@@ -23008,6 +22995,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7722406480148112290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7722406480148112289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce13adaf13f2eee44ac1b57896464952, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Goal600
+  sceneTransition: {fileID: 943097230}
 --- !u!33 &7904048890705354816
 MeshFilter:
   m_ObjectHideFlags: 0

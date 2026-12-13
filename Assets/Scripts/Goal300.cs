@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class Goal : MonoBehaviour
+public class Goal300 : MonoBehaviour
 {
     [SerializeField]
     SceneTransition sceneTransition;
@@ -23,7 +23,7 @@ public class Goal : MonoBehaviour
         {
             Time.timeScale = 0f;
 
-            sceneTransition.FadeToScene("ResultScene");
+            sceneTransition.FadeToScene("Comic300sScene");
         }
     }
 }
