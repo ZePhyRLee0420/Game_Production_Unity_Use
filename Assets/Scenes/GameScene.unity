@@ -14698,6 +14698,9 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 607173764}
+  - {fileID: 1017472280}
+  - {fileID: 1184657405}
   - {fileID: 1308998921}
   - {fileID: 1253258796}
   - {fileID: 1438804917}
@@ -14707,9 +14710,6 @@ RectTransform:
   - {fileID: 1865210300}
   - {fileID: 1209274263}
   - {fileID: 4553199446926751623}
-  - {fileID: 607173764}
-  - {fileID: 1017472280}
-  - {fileID: 1184657405}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -18878,7 +18878,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1856777993
 Transform:
   m_ObjectHideFlags: 0
@@ -22724,7 +22724,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8315737602630738694, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8613588785768294434, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
       propertyPath: m_AnchorMax.x
