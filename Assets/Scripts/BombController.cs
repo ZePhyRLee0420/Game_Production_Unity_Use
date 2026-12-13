@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class BombController : MonoBehaviour
@@ -13,17 +14,15 @@ public class BombController : MonoBehaviour
 
     public GameObject bombSound;
 
+    // Explosion event
+    public event Action<BombController> OnExplode;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
           Invoke(nameof(Explode), explodeTime);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     public virtual void Explode()
     {
         if (hasExploded)
@@ -106,6 +105,9 @@ public class BombController : MonoBehaviour
                 bossMove.TakeDown();
             }
         }
+
+        // Notify explosion listeners
+        OnExplode?.Invoke(this);
 
         Destroy(gameObject);
     }
