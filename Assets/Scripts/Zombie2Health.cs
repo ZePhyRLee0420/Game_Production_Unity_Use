@@ -59,6 +59,9 @@ public class Zombie2Health : MonoBehaviour
 
     public void TakeDamage(int value)
     {
+        if (DieFlag)
+            return;
+
         currentHp -= value;
 
         //ダメージUIの処理
@@ -94,6 +97,9 @@ public class Zombie2Health : MonoBehaviour
     {
         DieFlag = true;
         col.enabled = false;
+
+        // Notify enemy death
+        EnemyDeathEvent.NotifyDeath(transform.position);
 
         PlayerEXP playerEXP = player.GetComponent<PlayerEXP>();
 
