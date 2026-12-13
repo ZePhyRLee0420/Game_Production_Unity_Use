@@ -56,7 +56,7 @@ public class BossSpawner : MonoBehaviour
             UItime += Time.deltaTime;
         }
 
-        if(UItime >= 2)
+        if(UItime >= 10)
         {
             bossUI.SetActive (false);
             UItime = 0;
