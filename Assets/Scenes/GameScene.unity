@@ -22726,6 +22726,10 @@ PrefabInstance:
       propertyPath: effect
       value: 
       objectReference: {fileID: 2976646829419840329, guid: 55a832329a015c24daf8733b1838740c, type: 3}
+    - target: {fileID: 814350420974912958, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
+      propertyPath: smallBombPrefab
+      value: 
+      objectReference: {fileID: 247496787812746708, guid: 4309b8f7aca6d364d86a58961655f83b, type: 3}
     - target: {fileID: 2601443918289491288, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
       propertyPath: cameraPoint
       value: 
@@ -22769,7 +22773,7 @@ PrefabInstance:
     - target: {fileID: 6381625980349361310, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
       propertyPath: effect
       value: 
-      objectReference: {fileID: 2720785864086123649, guid: 5688952f4326cae49b511dab21cd67ec, type: 3}
+      objectReference: {fileID: 2175768514081679947, guid: 1abd3752bd1e41c45a2bb3b9f1704bac, type: 3}
     - target: {fileID: 6381625980349361310, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
       propertyPath: skillName
       value: No Blind Spots
@@ -22894,7 +22898,7 @@ MonoBehaviour:
   skillCooldown: 15
   skillUseSound: {fileID: 8300000, guid: 188f2833f35c6b04985b7fee2b9dcb8a, type: 3}
   skillUseErrorSound: {fileID: 8300000, guid: 6b1b235efa711004088625455f9e4e24, type: 3}
-  effect: {fileID: 887260529328697193, guid: ffb6c36d40874384ab14052db5e5a3b8, type: 3}
+  effect: {fileID: 4553675860477769549, guid: 0dad7694b27a4b54796673d500f5a86a, type: 3}
   duration: 7.5
   spawnHeight: 2
   spawnOffset: 1.5
@@ -22915,7 +22919,7 @@ MonoBehaviour:
   skillCooldown: 15
   skillUseSound: {fileID: 8300000, guid: 188f2833f35c6b04985b7fee2b9dcb8a, type: 3}
   skillUseErrorSound: {fileID: 8300000, guid: 6b1b235efa711004088625455f9e4e24, type: 3}
-  effect: {fileID: 1464175286466988, guid: b54057a451f74e044adc17411d6f834b, type: 3}
+  effect: {fileID: 8038011524810124554, guid: 7b6c7f3571d1f5a4c83a9f2f325e0c1f, type: 3}
   duration: 2.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
