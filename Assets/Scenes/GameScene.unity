@@ -9825,6 +9825,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6873023758439728316, guid: 632dc3a909fdad441a97fbbea1caa872, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 24ad3901ecabe6e4f9f097ca977a8072, type: 2}
     - target: {fileID: 7148344898722392879, guid: 632dc3a909fdad441a97fbbea1caa872, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -18874,7 +18878,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1856777993
 Transform:
   m_ObjectHideFlags: 0
