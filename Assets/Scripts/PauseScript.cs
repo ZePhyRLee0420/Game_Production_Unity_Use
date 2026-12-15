@@ -125,6 +125,7 @@ public class PauseScript : MonoBehaviour
 
     public void BackToMenu()
     {
+        inputHandler.EnablePlayerInput();
         Time.timeScale = 1f;
 
         SceneManager.LoadScene("TitleScene");

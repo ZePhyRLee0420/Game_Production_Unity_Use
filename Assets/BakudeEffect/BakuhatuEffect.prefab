@@ -4425,7 +4425,7 @@ ParticleSystem:
     vector0_2:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 30.7
+      scalar: 5
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -19142,7 +19142,7 @@ ParticleSystem:
     vector0_2:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 125.13
+      scalar: 40
       minScalar: 0
       maxCurve:
         serializedVersion: 2
