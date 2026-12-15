@@ -4,8 +4,8 @@ public class BossStatusOriginally : MonoBehaviour
 {
     //初期ステータス
     public int power = 50;
-    public int  Hp = 2000;
-    public float speed = 2.5f;
+    public int  Hp = 1500;
+    public float speed = 4.5f;
     //ここまで
 
     int LoopCount = 1;
@@ -72,9 +72,9 @@ public class BossStatusOriginally : MonoBehaviour
     {
         power = 70;
 
-        Hp = 8000;
+        Hp = 4500;
 
-        speed = 3f;
+        speed = 4.75f;
     }
 
     //3体目のボスのステータス
@@ -82,9 +82,9 @@ public class BossStatusOriginally : MonoBehaviour
     {
         power = 100;
 
-        Hp = 32000;
+        Hp = 18000;
 
-        speed = 3.5f;
+        speed = 4.75f;
     }
 
     //4体目のボスのステータス
@@ -95,7 +95,7 @@ public class BossStatusOriginally : MonoBehaviour
 
         Hp = 120000;
 
-        speed = 4.5f;
+        speed = 5f;
     }
 
     //5体目のボスのステータス
@@ -105,7 +105,7 @@ public class BossStatusOriginally : MonoBehaviour
 
         Hp = 360000;
 
-        speed = 5.5f;
+        speed = 5f;
     }
 
     //5体以降ボスのステータス
