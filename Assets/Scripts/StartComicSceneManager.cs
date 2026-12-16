@@ -4,8 +4,8 @@ using UnityEngine.SceneManagement;
 
 public class StartComicSceneManager : MonoBehaviour
 {
+    InputActionMap UIActionMap;
     InputAction inputAction1;
-    InputAction inputAction2;
 
     public bool once = false;
 
@@ -13,8 +13,8 @@ public class StartComicSceneManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        inputAction1 = InputSystem.actions.FindAction("Jump");
-        inputAction2 = InputSystem.actions.FindAction("Throw");
+        UIActionMap = InputSystem.actions.FindActionMap("UI");
+        inputAction1 = UIActionMap.FindAction("Submit");
         once = false;
         time = 0;
     }
@@ -24,7 +24,7 @@ public class StartComicSceneManager : MonoBehaviour
     {
         time += Time.deltaTime;
 
-        if (inputAction1.WasPressedThisFrame() || inputAction2.WasPressedThisFrame())
+        if (inputAction1.WasPressedThisFrame())
         {
             if(once == false && time > 0.1)
             {
