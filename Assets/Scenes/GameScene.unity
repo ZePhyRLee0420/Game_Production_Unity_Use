@@ -23255,6 +23255,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 9033437641085708920}
     - target: {fileID: 8145243284767935165, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
+      propertyPath: throwCooldown
+      value: 0.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 8145243284767935165, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
       propertyPath: explosionRadius
       value: 4
       objectReference: {fileID: 0}
