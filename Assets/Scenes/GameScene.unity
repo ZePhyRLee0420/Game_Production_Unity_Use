@@ -3086,6 +3086,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 738397284380195340, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
   m_PrefabInstance: {fileID: 4553199446926751622}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &336547728 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5035473198365024727, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
+  m_PrefabInstance: {fileID: 4553199446926751622}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 336547727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &339037637
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22524,6 +22535,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 7635679463300520978}
+    - target: {fileID: 1396496434131927659, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
+      propertyPath: m_Navigation.m_SelectOnDown
+      value: 
+      objectReference: {fileID: 336547728}
     - target: {fileID: 1585288539298332110, guid: 9049d409d37bc8d429d8a5f17cbef39d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -23254,6 +23269,10 @@ PrefabInstance:
       propertyPath: 'allSkills.Array.data[5]'
       value: 
       objectReference: {fileID: 9033437641085708920}
+    - target: {fileID: 8145243284767935165, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
+      propertyPath: throwCooldown
+      value: 0.45
+      objectReference: {fileID: 0}
     - target: {fileID: 8145243284767935165, guid: 3a3da99993219e543a543085603e4c5f, type: 3}
       propertyPath: explosionRadius
       value: 4
