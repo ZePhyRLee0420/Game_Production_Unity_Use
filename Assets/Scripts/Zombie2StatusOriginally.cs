@@ -158,7 +158,7 @@ public class Zombie2StatusOriginally : MonoBehaviour
 
         Hp = 800;
 
-        speed = 3.2f;
+        speed = 2.5f;
 
         exp = 3f;
     }
@@ -170,7 +170,7 @@ public class Zombie2StatusOriginally : MonoBehaviour
 
         Hp = 1200;
 
-        speed = 3.4f;
+        speed = 3f;
 
         exp = 3f;
     }
@@ -182,7 +182,7 @@ public class Zombie2StatusOriginally : MonoBehaviour
 
         Hp = 1400;
 
-        speed = 3.4f;
+        speed = 3f;
 
         exp = 3f;
     }
@@ -194,7 +194,7 @@ public class Zombie2StatusOriginally : MonoBehaviour
 
         Hp = 1600;
 
-        speed = 3.6f;
+        speed = 3.5f;
 
         exp = 4f;
     }
@@ -206,7 +206,7 @@ public class Zombie2StatusOriginally : MonoBehaviour
 
         Hp = 1800;
 
-        speed = 3.6f;
+        speed = 3.5f;
 
         exp = 4f;
     }
@@ -214,9 +214,9 @@ public class Zombie2StatusOriginally : MonoBehaviour
     //300秒～ 15秒置きにHpと攻撃力強化
     void SpownStatusUpEndress()
     {
-        power +=5;
+        power +=3;
         Hp +=200;
-        speed += 0.75f;
+        speed += 0.25f;
 
         endressStatusUpCount++;
     }
