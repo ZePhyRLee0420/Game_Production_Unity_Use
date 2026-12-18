@@ -53,8 +53,13 @@ public class StatusUpgradeController : MonoBehaviour
         playerCombat = GetComponent<PlayerCombat>();
         inputHandler = GetComponent<PlayerInputHandler>();
         cameraController = GetComponent<PlayerCameraController>();
+        
+        //パネル出して札選択させる方
+        //playerEXP.OnLevelUp += StartUpgrade;
 
-        playerEXP.OnLevelUp += StartUpgrade;
+        //ランダムで強化する方
+        playerEXP.OnLevelUp += RandomUpGrade2;
+
         upgradePanel.SetActive(false);
     }
 
@@ -174,7 +179,66 @@ public class StatusUpgradeController : MonoBehaviour
     {
         if (playerEXP != null)
         {
-            playerEXP.OnLevelUp -= StartUpgrade;
+           // playerEXP.OnLevelUp -= StartUpgrade;
+            playerEXP.OnLevelUp -= RandomUpGrade2;
         }
+    }
+
+    //企画は、ここを変更して
+    //レベルアップ時にランダムで札を得る
+    void RandomUpGrade2()
+    {
+        int index = Random.Range(0, allUpgrades.Length);
+
+        StatusUpgradeType upgrade = allUpgrades[index];
+
+        switch (upgrade)
+        {
+            case StatusUpgradeType.MaxHP:
+                playerHealth.maxHP += 50;
+                playerHealth.currentHP += 50;
+
+                upgradeIconManager.AddUpgrade(upgrade.ToString(), maxHPIcon);
+                break;
+
+            case StatusUpgradeType.Damage:
+                statusAttackLevel++;
+                playerCombat.bombDamage = 10 + (playerEXP.currentLevel * playerEXP.currentLevel) + (statusAttackLevel * statusAttackLevel);
+
+                upgradeIconManager.AddUpgrade(upgrade.ToString(), damageIcon);
+                break;
+
+            case StatusUpgradeType.MoveSpeed:
+                playerController.moveSpeed += 0.5f;
+
+                upgradeIconManager.AddUpgrade(upgrade.ToString(), moveSpeedIcon);
+                break;
+
+            case StatusUpgradeType.BombRadius:
+                playerCombat.explosionRadius += 0.15f;
+                bombPrefab.GetComponent<BombController>().explosionEffect.transform.localScale += new Vector3(15f, 15f, 15f);
+                if (bombPrefab.GetComponent<BombController>().explosionEffect.transform.localScale.x >= 700f)
+                {
+                    bombPrefab.GetComponent<BombController>().explosionEffect.transform.localScale = new Vector3(700f, 700f, 700f);
+                }
+
+                upgradeIconManager.AddUpgrade(upgrade.ToString(), bombRadiusIcon);
+                break;
+
+            case StatusUpgradeType.EXPBoost:
+                playerEXP.EXPMultiplier += 0.4f;
+
+                upgradeIconManager.AddUpgrade(upgrade.ToString(), expBoostIcon);
+                break;
+
+            case StatusUpgradeType.Heal:
+                playerHealth.currentHP += playerHealth.maxHP * 0.33f;
+                if (playerHealth.currentHP > playerHealth.maxHP)
+                {
+                    playerHealth.currentHP = playerHealth.maxHP;
+                }
+                break;
+        }
+
     }
 }
