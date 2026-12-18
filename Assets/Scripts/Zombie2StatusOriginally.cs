@@ -160,7 +160,7 @@ public class Zombie2StatusOriginally : MonoBehaviour
 
         speed = 2.5f;
 
-        exp = 3f;
+        exp = 1.5f;
     }
 
     //180～210秒のステータス
@@ -172,7 +172,7 @@ public class Zombie2StatusOriginally : MonoBehaviour
 
         speed = 3f;
 
-        exp = 3f;
+        exp = 2f;
     }
 
     //210～240秒のステータス
@@ -184,7 +184,7 @@ public class Zombie2StatusOriginally : MonoBehaviour
 
         speed = 3f;
 
-        exp = 3f;
+        exp = 2f;
     }
 
     //240～270秒のステータス
@@ -196,7 +196,7 @@ public class Zombie2StatusOriginally : MonoBehaviour
 
         speed = 3.5f;
 
-        exp = 4f;
+        exp = 3f;
     }
 
     //270～300秒のステータス
@@ -208,7 +208,7 @@ public class Zombie2StatusOriginally : MonoBehaviour
 
         speed = 3.5f;
 
-        exp = 4f;
+        exp = 3f;
     }
 
     //300秒～ 15秒置きにHpと攻撃力強化
@@ -224,6 +224,6 @@ public class Zombie2StatusOriginally : MonoBehaviour
     //300秒～　一分置きに経験値アップ
     void expUpEndress()
     {
-        exp += 1f;
+        exp += 0.1f;
     }
 }

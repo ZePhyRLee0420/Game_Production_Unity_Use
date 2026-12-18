@@ -257,7 +257,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     //300秒～　一分置きに経験値アップ
     void expUpEndress()
     {
-        exp += 0.5f;
+        exp += 0.2f;
     }
 
     /*
