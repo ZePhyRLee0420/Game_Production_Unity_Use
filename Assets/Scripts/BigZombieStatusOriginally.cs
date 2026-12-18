@@ -224,6 +224,6 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //300秒～　一分置きに経験値アップ
     void expUpEndress()
     {
-        exp += 5f;
+        exp += 1f;
     }
 }

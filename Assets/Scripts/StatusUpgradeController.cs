@@ -121,7 +121,7 @@ public class StatusUpgradeController : MonoBehaviour
                 break;
 
             case StatusUpgradeType.MoveSpeed:
-                playerController.moveSpeed += 0.5f;
+                playerController.moveSpeed += 0.2f;
 
                 upgradeIconManager.AddUpgrade(upgrade.ToString(), moveSpeedIcon);
                 break;
@@ -142,7 +142,7 @@ public class StatusUpgradeController : MonoBehaviour
             //    break;
 
             case StatusUpgradeType.EXPBoost:
-                playerEXP.EXPMultiplier += 0.4f;
+                playerEXP.EXPMultiplier += 0.25f;
 
                 upgradeIconManager.AddUpgrade(upgrade.ToString(), expBoostIcon);
                 break;
