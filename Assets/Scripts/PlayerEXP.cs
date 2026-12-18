@@ -55,8 +55,8 @@ public class PlayerEXP : MonoBehaviour
         health.maxHP += 20;
         health.currentHP += 20;
 
-        damage.bombDamage = 10 + (currentLevel * (1 + statusUpgradeController.statusAttackLevel) * (1 + statusUpgradeController.statusAttackLevel));
-
+        damage.bombDamage = 10 + (currentLevel * currentLevel) + (statusUpgradeController.statusAttackLevel * statusUpgradeController.statusAttackLevel);
+        
         EXPtoNextLevel += 10;
 
         audioSource.PlayOneShot(levelUpSound);
