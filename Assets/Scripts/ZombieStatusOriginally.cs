@@ -248,7 +248,7 @@ public class ZombieStatusOriginally : MonoBehaviour
     void SpownStatusUpEndress()
     {
         power +=endressStatusUpCount * 7;
-        Hp +=endressStatusUpCount * 100;
+        Hp += 100;
         speed += 1.25f;
 
         endressStatusUpCount++;

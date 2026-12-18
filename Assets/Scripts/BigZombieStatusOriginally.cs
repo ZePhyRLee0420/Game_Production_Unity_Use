@@ -132,7 +132,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
     {
         power = 40;
 
-        Hp = 1000;
+        Hp = 500;
 
         speed = 4f;
 
@@ -144,7 +144,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
     {
         power = 50;
 
-        Hp = 3000;
+        Hp = 850;
 
         speed = 4f;
 
@@ -156,7 +156,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
     {
         power = 60;
 
-        Hp = 4000;
+        Hp = 1200;
 
         speed = 4.5f;
 
@@ -168,7 +168,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
     {
         power = 70;
 
-        Hp = 10000;
+        Hp = 1500;
 
         speed = 5f;
 
@@ -180,7 +180,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
     {
         power = 80;
 
-        Hp = 13000;
+        Hp = 2000;
 
         speed = 5f;
 
@@ -192,7 +192,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
     {
         power = 90;
 
-        Hp = 60000;
+        Hp = 2800;
 
         speed = 5.5f;
 
@@ -204,7 +204,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
     {
         power = 100;
 
-        Hp = 70000;
+        Hp = 3600;
 
         speed = 6f;
 
@@ -215,7 +215,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
     void SpownStatusUpEndress()
     {
         power += endressStatusUpCount * 3;
-        Hp += 12000 * endressStatusUpCount;
+        Hp += 6000 * endressStatusUpCount;
         speed += 0.25f;
 
         endressStatusUpCount++;
