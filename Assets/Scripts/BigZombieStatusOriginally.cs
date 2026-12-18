@@ -134,7 +134,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
 
         Hp = 500;
 
-        speed = 4f;
+        speed = 2f;
 
         exp = 10f;
     }
@@ -146,7 +146,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
 
         Hp = 850;
 
-        speed = 4f;
+        speed = 2f;
 
         exp = 14f;
     }
@@ -158,7 +158,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
 
         Hp = 1200;
 
-        speed = 4.5f;
+        speed = 2.8f;
 
         exp = 16f;
     }
@@ -170,7 +170,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
 
         Hp = 1500;
 
-        speed = 5f;
+        speed = 2.8f;
 
         exp = 18f;
     }
@@ -182,7 +182,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
 
         Hp = 2000;
 
-        speed = 5f;
+        speed = 3.6f;
 
         exp = 18f;
     }
@@ -194,7 +194,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
 
         Hp = 2800;
 
-        speed = 5.5f;
+        speed = 3.6f;
 
         exp = 20f;
     }
@@ -206,7 +206,7 @@ public class BigZombieStatusOriginally : MonoBehaviour
 
         Hp = 3600;
 
-        speed = 6f;
+        speed = 4.4f;
 
         exp = 20f;
     }
@@ -214,9 +214,9 @@ public class BigZombieStatusOriginally : MonoBehaviour
     //300秒～ 15秒置きにHpと攻撃力強化
     void SpownStatusUpEndress()
     {
-        power += endressStatusUpCount * 3;
-        Hp += 6000 * endressStatusUpCount;
-        speed += 0.25f;
+        power += 8;
+        Hp += 1000;
+        speed += 0.15f;
 
         endressStatusUpCount++;
     }
