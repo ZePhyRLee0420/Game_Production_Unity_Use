@@ -195,21 +195,21 @@ public class StatusUpgradeController : MonoBehaviour
         switch (upgrade)
         {
             case StatusUpgradeType.MaxHP:
-                playerHealth.maxHP += 50;
-                playerHealth.currentHP += 50;
+                playerHealth.maxHP += 70;
+                playerHealth.currentHP += 70;
 
                 upgradeIconManager.AddUpgrade(upgrade.ToString(), maxHPIcon);
                 break;
 
             case StatusUpgradeType.Damage:
                 statusAttackLevel++;
-                playerCombat.bombDamage = 10 + (playerEXP.currentLevel * playerEXP.currentLevel) + (statusAttackLevel * statusAttackLevel);
+                playerCombat.bombDamage = 10 + (playerEXP.currentLevel * 10) + (statusAttackLevel * 15);
 
                 upgradeIconManager.AddUpgrade(upgrade.ToString(), damageIcon);
                 break;
 
             case StatusUpgradeType.MoveSpeed:
-                playerController.moveSpeed += 0.5f;
+                playerController.moveSpeed += 0.6f;
 
                 upgradeIconManager.AddUpgrade(upgrade.ToString(), moveSpeedIcon);
                 break;
@@ -226,13 +226,13 @@ public class StatusUpgradeController : MonoBehaviour
                 break;
 
             case StatusUpgradeType.EXPBoost:
-                playerEXP.EXPMultiplier += 0.4f;
+                playerEXP.EXPMultiplier += 0.6f;
 
                 upgradeIconManager.AddUpgrade(upgrade.ToString(), expBoostIcon);
                 break;
 
             case StatusUpgradeType.Heal:
-                playerHealth.currentHP += playerHealth.maxHP * 0.33f;
+                playerHealth.currentHP += playerHealth.maxHP * 0.4f;
                 if (playerHealth.currentHP > playerHealth.maxHP)
                 {
                     playerHealth.currentHP = playerHealth.maxHP;
