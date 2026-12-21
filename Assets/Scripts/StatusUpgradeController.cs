@@ -44,6 +44,21 @@ public class StatusUpgradeController : MonoBehaviour
     [SerializeField] Sprite moveSpeedIcon;
     [SerializeField] Sprite bombRadiusIcon;
     [SerializeField] Sprite expBoostIcon;
+
+    //企画が変更していいよ
+    //ここから
+    //札の出る確率
+    //例10%にしたいなら10を代入して
+    int DamageUpProbability = 30;//攻撃札の出る確率
+    int HpUpProbability = 10;//HpUp札の出る確率
+    int MoveSpeedUpProbability = 10;//速度up札の出る確率
+    int ExpUpProbability = 20;//経験値upの出る確率
+    int BombRadiusUpProbability = 20;//爆発半径upの出る確率
+    int HealProbability = 10;//回復が出る確率
+    //ここまで
+
+    int sumProbability = 101;//札の出る確率の合計+1　Random,Rengeの上限に使う
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -61,6 +76,12 @@ public class StatusUpgradeController : MonoBehaviour
         playerEXP.OnLevelUp += RandomUpGrade2;
 
         upgradePanel.SetActive(false);
+
+        HpUpProbability += DamageUpProbability;
+        MoveSpeedUpProbability += HpUpProbability;
+        ExpUpProbability += MoveSpeedUpProbability;
+        BombRadiusUpProbability += ExpUpProbability;
+        HealProbability += BombRadiusUpProbability;
     }
 
     // Update is called once per frame
@@ -188,9 +209,38 @@ public class StatusUpgradeController : MonoBehaviour
     //レベルアップ時にランダムで札を得る
     void RandomUpGrade2()
     {
-        int index = Random.Range(0, allUpgrades.Length);
+        StatusUpgradeType upgrade = StatusUpgradeType.Damage;
+        int num = Random.Range(0, sumProbability);
 
-        StatusUpgradeType upgrade = allUpgrades[index];
+        if (num <= DamageUpProbability)
+        {
+            upgrade = StatusUpgradeType.Damage;
+        }
+
+        else if(num <= HpUpProbability )
+        {
+            upgrade = StatusUpgradeType.MaxHP;
+        }
+
+        else if(num <= MoveSpeedUpProbability)
+        {
+            upgrade = StatusUpgradeType.MoveSpeed;
+        }
+
+        else if (num <= ExpUpProbability)
+        {
+            upgrade = StatusUpgradeType.EXPBoost;
+        }
+
+        else if (num <= BombRadiusUpProbability)
+        {
+            upgrade = StatusUpgradeType.BombRadius;
+        }
+
+        else if (num <= HealProbability)
+        {
+            upgrade = StatusUpgradeType.Heal;
+        }
 
         switch (upgrade)
         {
