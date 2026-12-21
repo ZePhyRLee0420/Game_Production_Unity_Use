@@ -19,6 +19,11 @@ public class Zombie2Health : MonoBehaviour
 
     float DieTime = 1.5f;
 
+    //ここから
+    int lastDamage = 0;
+    int lastChainGeneration = 0;
+    //ここまで
+
     Collider col;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -57,9 +62,17 @@ public class Zombie2Health : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int value)
+    //ここから
+    public void TakeDamage(int value, int chainGeneration = 0)
     {
+        if (DieFlag || currentHp <= 0)
+            return;
+
+        lastDamage = value;
+        lastChainGeneration = chainGeneration;
+
         currentHp -= value;
+        //ここまで
 
         //ダメージUIの処理
         Vector3 DamageUIpos = transform.position;
@@ -94,6 +107,10 @@ public class Zombie2Health : MonoBehaviour
     {
         DieFlag = true;
         col.enabled = false;
+
+        //ここから
+        EnemyDeathEvent.NotifyDeath(transform.position, lastDamage, lastChainGeneration);
+        //ここまで
 
         PlayerEXP playerEXP = player.GetComponent<PlayerEXP>();
 

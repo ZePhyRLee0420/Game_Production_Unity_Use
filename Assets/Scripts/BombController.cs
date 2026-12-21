@@ -12,6 +12,10 @@ public class BombController : MonoBehaviour
 
     protected bool hasExploded = false;
 
+    public int chainGeneration = 0;
+
+    public bool dealDirectDamage = true;
+
     public GameObject bombSound;
 
     // Explosion event
@@ -70,32 +74,28 @@ public class BombController : MonoBehaviour
                 );
             }
 
-            ZombieHealth enemy = hit.GetComponent<ZombieHealth>();
-
-            if (enemy != null)
+            if (dealDirectDamage)
             {
-                enemy.TakeDamage(damage);
-            }
-
-            Zombie2Health enemy2 = hit.GetComponent<Zombie2Health>();
-
-            if (enemy2 != null)
-            {
-                enemy2.TakeDamage(damage);
-            }
-
-            BigZombieHealth enemyBig = hit.GetComponent<BigZombieHealth>();
-
-            if (enemyBig != null)
-            {
-                enemyBig.TakeDamage(damage);
-            }
-
-            BossHealth boss = hit.GetComponent<BossHealth>();
-
-            if (boss != null)
-            {
-                boss.TakeDamage(damage);
+                ZombieHealth enemy = hit.GetComponent<ZombieHealth>();
+                if (enemy != null)
+                {
+                    enemy.TakeDamage(damage, chainGeneration);
+                }
+                Zombie2Health enemy2 = hit.GetComponent<Zombie2Health>();
+                if (enemy2 != null)
+                {
+                    enemy2.TakeDamage(damage, chainGeneration);
+                }
+                BigZombieHealth enemyBig = hit.GetComponent<BigZombieHealth>();
+                if (enemyBig != null)
+                {
+                    enemyBig.TakeDamage(damage, chainGeneration);
+                }
+                BossHealth boss = hit.GetComponent<BossHealth>();
+                if (boss != null)
+                {
+                    boss.TakeDamage(damage, chainGeneration);
+                }
             }
 
             BossMove bossMove = hit.GetComponent<BossMove>();

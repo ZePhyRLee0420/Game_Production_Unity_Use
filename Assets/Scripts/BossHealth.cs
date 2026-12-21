@@ -24,6 +24,11 @@ public class BossHealth : MonoBehaviour
 
     float dieTime = 1.5f;
 
+    //ここから
+    int lastDamage = 0;
+    int lastChainGeneration = 0;
+    //ここまで
+
     Collider col;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -65,9 +70,13 @@ public class BossHealth : MonoBehaviour
         {
             dieFlag = true;
             col.enabled = false;
+
+            //ここから
+            EnemyDeathEvent.NotifyDeath(transform.position, lastDamage, lastChainGeneration);
+            //ここまで
         }
 
-        if(dieFlag == true)
+        if (dieFlag == true)
         {
             dieTime -= Time.deltaTime;
         }
@@ -78,14 +87,17 @@ public class BossHealth : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int value)
+    //ここから
+    public void TakeDamage(int value, int chainGeneration = 0)
     {
-        if(dieFlag == true)
-        {
+        if (dieFlag || currentHp <= 0)
             return;
-        }
+
+        lastDamage = value;
+        lastChainGeneration = chainGeneration;
 
         currentHp -= value;
+        //ここまで
 
         //ダメージUIの処理
         Vector3 DamageUIpos = transform.position;

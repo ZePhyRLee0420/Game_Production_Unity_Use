@@ -1,4 +1,4 @@
-
+using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -12,9 +12,17 @@ public class UIButtonScale : MonoBehaviour,
     [SerializeField] bool moveWhenSelected = false;
     [SerializeField] Vector2 selectedOffset = new Vector2(0f, 20f);
 
+    // UI sounds
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] AudioClip selectSound;
+    [SerializeField] AudioClip confirmSound;
+
     RectTransform rectTransform;
     Vector3 originalScale;
     Vector2 originalPosition;
+
+    Button button;
+
 
     bool isSelected = false;
     bool isHovered = false;
@@ -25,11 +33,18 @@ public class UIButtonScale : MonoBehaviour,
 
         originalScale = rectTransform.localScale;
         originalPosition = rectTransform.anchoredPosition;
+
+        button = GetComponent<Button>();
     }
 
     void OnEnable()
     {
         CheckSelection();
+
+        if (button != null)
+        {
+            button.onClick.AddListener(PlayConfirmSound);
+        }
     }
 
     void Update()
@@ -86,6 +101,11 @@ public class UIButtonScale : MonoBehaviour,
 
     public void OnSelect(BaseEventData eventData)
     {
+        if (!isSelected && !isHovered)
+        {
+            PlaySelectSound();
+        }
+
         isSelected = true;
     }
 
@@ -96,7 +116,31 @@ public class UIButtonScale : MonoBehaviour,
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if (!isHovered && !isSelected)
+        {
+            PlaySelectSound();
+        }
+
         isHovered = true;
+    }
+
+    void PlaySelectSound()
+    {
+        if (button != null && !button.IsInteractable())
+            return;
+
+        if (audioSource != null && selectSound != null)
+        {
+            audioSource.PlayOneShot(selectSound);
+        }
+    }
+
+    void PlayConfirmSound()
+    {
+        if (audioSource != null && confirmSound != null)
+        {
+            audioSource.PlayOneShot(confirmSound);
+        }
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -106,6 +150,11 @@ public class UIButtonScale : MonoBehaviour,
 
     void OnDisable()
     {
+        if (button != null)
+        {
+            button.onClick.RemoveListener(PlayConfirmSound);
+        }
+
         isSelected = false;
         isHovered = false;
 
