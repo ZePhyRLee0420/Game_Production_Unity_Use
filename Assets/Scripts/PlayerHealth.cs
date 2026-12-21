@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
@@ -8,6 +9,8 @@ public class PlayerHealth : MonoBehaviour
 
     private bool isInvincible = false;
     bool isDead = false;
+
+    public event Func<int, bool> OnBlockDamage;
 
     //float pushPower = 2f;
 
@@ -53,6 +56,18 @@ public class PlayerHealth : MonoBehaviour
         if (isInvincible || isDead)
         {
             return;
+        }
+
+        // Check if damage can be blocked
+        if (OnBlockDamage != null)
+        {
+            foreach (Func<int, bool> blocker in OnBlockDamage.GetInvocationList())
+            {
+                if (blocker.Invoke(value))
+                {
+                    return;
+                }
+            }
         }
 
         currentHP -= value;
