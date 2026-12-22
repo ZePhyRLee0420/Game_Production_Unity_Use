@@ -49,12 +49,12 @@ public class StatusUpgradeController : MonoBehaviour
     //ここから
     //札の出る確率
     //例10%にしたいなら10を代入して
-    int DamageUpProbability = 30;//攻撃札の出る確率
+    int DamageUpProbability = 25;//攻撃札の出る確率
     int HpUpProbability = 10;//HpUp札の出る確率
     int MoveSpeedUpProbability = 10;//速度up札の出る確率
-    int ExpUpProbability = 20;//経験値upの出る確率
-    int BombRadiusUpProbability = 20;//爆発半径upの出る確率
-    int HealProbability = 10;//回復が出る確率
+    int ExpUpProbability = 25;//経験値upの出る確率
+    int BombRadiusUpProbability = 15;//爆発半径upの出る確率
+    int HealProbability = 15;//回復が出る確率
     //ここまで
 
     int sumProbability = 101;//札の出る確率の合計+1　Random,Rengeの上限に使う
