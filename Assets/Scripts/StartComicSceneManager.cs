@@ -26,11 +26,9 @@ public class StartComicSceneManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        time += Time.deltaTime;
-
         if (inputAction1.WasPressedThisFrame() || inputAction2.WasPressedThisFrame())
         {
-            if(once == false && time > 0.1)
+            if(once == false)
             {
                 once = true;
             }
