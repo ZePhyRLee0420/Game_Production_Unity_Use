@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.VFX;
 
 public class PlayerEXP : MonoBehaviour
 {
@@ -16,6 +17,8 @@ public class PlayerEXP : MonoBehaviour
     
     public delegate void LevelUpHandler();
     public event LevelUpHandler OnLevelUp;
+
+    [SerializeField] private VisualEffect vfx;//レベルアップエフェクト
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -62,6 +65,9 @@ public class PlayerEXP : MonoBehaviour
         audioSource.PlayOneShot(levelUpSound);
 
         OnLevelUp?.Invoke();
+
+        //レベルアップエフェクトの再生
+        vfx.SendEvent("OnPlay");
 
         Debug.Log("Level = " + currentLevel);
     }
