@@ -42,6 +42,8 @@ public class BossMove : MonoBehaviour
 
     BossHealth bossHealth;
 
+    float startTime = 1.5f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -66,6 +68,8 @@ public class BossMove : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        startTime -= Time.deltaTime;
+
         float distance;
 
         distance = Vector3.Distance(transform.position, player.transform.position);
@@ -87,7 +91,7 @@ public class BossMove : MonoBehaviour
             }
         }
 
-        else if (attackFlag == false && downFlag == false && distance <= attackDistance && PlayerForward() == true)
+        else if (attackFlag == false && downFlag == false && distance <= attackDistance && PlayerForward() == true && startTime <= 0)
         {
             attackFlag = true;
         }
@@ -176,8 +180,11 @@ public class BossMove : MonoBehaviour
                 attackArea.SetActive(false);
             }
 
-            agent.isStopped = false;
-            agent.destination = player.transform.position;
+            if(startTime <= 0)
+            {
+                agent.isStopped = false;
+                agent.destination = player.transform.position;
+            }
         }
 
     }

@@ -56,6 +56,10 @@ public class ZombieSpownerManager : MonoBehaviour
     float bigZombieSpownInterbal = 60;
 
     float bigZombieTime = 0.1f;
+
+    [SerializeField] GameObject SpwanEffect;
+
+    [SerializeField] GameObject SpwanEffectBig;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -136,12 +140,13 @@ public class ZombieSpownerManager : MonoBehaviour
                 {
                     var spownpoint = sorted[i];
 
-                    Vector3 offset = new Vector3(UnityEngine.Random.Range(-6,6),0f, UnityEngine.Random.Range(-1, 1));
+                    Vector3 offset = new Vector3(UnityEngine.Random.Range(-6,6),0f, UnityEngine.Random.Range(-3, 3));
 
                     if(zombie2SpownCount > 0)
                     {
 
                         int r = UnityEngine.Random.Range(0, 2);
+
 
                         if (r == 1)
                         {
@@ -153,6 +158,8 @@ public class ZombieSpownerManager : MonoBehaviour
                             Instantiate(zombie2L, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
                         }
                         zombie2SpownCount--;
+                        GameObject spawnObj = Instantiate(SpwanEffect, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
+                        Destroy(spawnObj, 5f);
                     }
 
                     else
@@ -167,9 +174,13 @@ public class ZombieSpownerManager : MonoBehaviour
                         {
                             Instantiate(zombieL, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
                         }
+
+                        GameObject spawnObj = Instantiate(SpwanEffect, spownpoint.obj.transform.position + offset, spownpoint.obj.transform.rotation);
+                        Destroy(spawnObj, 5f);
                     }
 
-                    if(bigZombieTime <= 0)
+
+                    if (bigZombieTime <= 0)
                     {
                         int r = UnityEngine.Random.Range(0, 2);
                         if (r == 1)
@@ -182,6 +193,9 @@ public class ZombieSpownerManager : MonoBehaviour
                             Instantiate(bigZombieL, spownpoint.obj.transform.position, spownpoint.obj.transform.rotation);
                         }
                         bigZombieTime = bigZombieSpownInterbal;
+
+                        GameObject spawnObj = Instantiate(SpwanEffectBig, spownpoint.obj.transform.position, spownpoint.obj.transform.rotation);
+                        Destroy(spawnObj, 5f);
                     }
                 }
             }
