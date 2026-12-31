@@ -42,6 +42,8 @@ public class ZombieMove2 : MonoBehaviour
 
     SearchArea searchArea;
 
+    float startTime = 1.5f;
+
     void Start()
     {
         originalStatusObject = GameObject.Find("ZombieStatusOriginally");
@@ -79,11 +81,13 @@ public class ZombieMove2 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        startTime -= Time.deltaTime;
+
         float distance;
 
         distance = Vector3.Distance(transform.position, player.transform.position);
 
-        if (attackFlag == false)
+        if (attackFlag == false && startTime <= 0)
         {
             if (distance <= attackDistance && PlayerForward() == true)
             {
@@ -167,7 +171,7 @@ public class ZombieMove2 : MonoBehaviour
                 attackArea.SetActive(false);
             }
 
-            if (agent.enabled)
+            if (agent.enabled && zombieHeaith.DieFlag == false && startTime <= 0)
             {
                 agent.isStopped = false;
                 agent.destination = player.transform.position;

@@ -28,6 +28,8 @@ public class BossSpawner : MonoBehaviour
 
     BossSpownUISound bossSpownUISound;
 
+    [SerializeField] GameObject spawnEffect;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -55,6 +57,9 @@ public class BossSpawner : MonoBehaviour
             bossStatusOriginally.statusUpFlag = true;
             bossSpownUISound.sound = true;
             b++;
+
+            GameObject effectObj = Instantiate(spawnEffect, transform.position, transform.rotation);
+            Destroy(effectObj, 5f);
         }
 
         if(UIFlag == true)

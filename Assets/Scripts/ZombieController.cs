@@ -42,6 +42,8 @@ public class ZombieController : MonoBehaviour
     GameObject searchAreaobj;
 
     SearchArea searchArea;
+
+    float startTime = 1.5f;
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -82,11 +84,13 @@ public class ZombieController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        startTime -= Time.deltaTime;
+
         float distance;
 
         distance = Vector3.Distance(transform.position, player.transform.position);
 
-        if(attackFlag == false )
+        if(attackFlag == false && startTime <= 0)
         {
             if(distance <= attackDistance && PlayerForward() == true)
             {
@@ -170,7 +174,7 @@ public class ZombieController : MonoBehaviour
                 attackArea.SetActive(false);
             }
 
-            if(agent.enabled)
+            if(agent.enabled && zombieHeaith.DieFlag == false && startTime <= 0)
             {
                 agent.isStopped = false;
                 agent.destination = player.transform.position;  
