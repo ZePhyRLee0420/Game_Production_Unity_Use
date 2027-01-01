@@ -5186,8 +5186,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3fcb60f8e0f1b6408926dba1a5db6fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SolarBurst.Supernova
-  scale: 1
+  scale: 2
   height: 1.2
+  chargeDuration: 4
+  compressionDuration: 0.3
   chargeRadius: 0.95
   blastRadius: 3.6
   waveRadius: 6

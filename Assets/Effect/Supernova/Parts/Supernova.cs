@@ -7,6 +7,9 @@ namespace SolarBurst
     {
         [Min(.01f)] public float scale = 1;
         [Min(0)] public float height = 1.2f;
+        // 圧縮時間はチャージ時間に含まれる。
+        [Min(.01f)] public float chargeDuration = 4f;
+        [Min(0)] public float compressionDuration = .3f;
         [Min(.05f)] public float chargeRadius = .95f;
         [Min(.1f)] public float blastRadius = 3.6f;
         [Min(.1f)] public float waveRadius = 6;
@@ -24,6 +27,8 @@ namespace SolarBurst
         static readonly int State = Shader.PropertyToID("_State");
         float elapsed;
         bool distant;
+        float ChargeTime => Mathf.Max(.01f,chargeDuration);
+        float EndTime => ChargeTime+1.3f;
 
 #if UNITY_EDITOR
         public void Bind(Transform root, Renderer sphere, Renderer glow, Renderer wave, ParticleSystem system)
@@ -47,16 +52,16 @@ namespace SolarBurst
 
         void Update()
         {
-            if (!layers || elapsed>=2.8f) return;
+            if (!layers) return;
             elapsed+=Time.deltaTime;
             Sample(elapsed);
-            if (elapsed>=2.8f) gameObject.SetActive(false);
+            if (elapsed>=EndTime) gameObject.SetActive(false);
         }
 
         // 同じ時間から常に同じ絵を再現する。共有マテリアルは変更しない。
         public void Sample(float t)
         {
-            bool live=t>=0 && t<2.8f;
+            bool live=t>=0 && t<EndTime;
             layers.gameObject.SetActive(live);
             if (!live) return;
             block ??= new MaterialPropertyBlock();
@@ -64,19 +69,23 @@ namespace SolarBurst
             float sizeScale=Mathf.Max(.01f,scale);
             layers.localScale=Vector3.one*sizeScale;
             Vector3 center=Vector3.up*(height/sizeScale);
-            float age=t-1.5f;
+            float start=ChargeTime-Mathf.Clamp(compressionDuration,0,ChargeTime);
+            float age=t-ChargeTime;
             bool burst=age>=0;
-            float heat=burst ? Mathf.Clamp01(1-age/.15f) : Mathf.InverseLerp(1.2f,1.5f,t);
+            float heat=burst ? Mathf.Clamp01(1-age/.15f) : Mathf.InverseLerp(start,ChargeTime,t);
+            float progress=start>0 ? t/start : 1f;
             float radius=burst ? Mathf.Lerp(.14f,blastRadius,expansion.Evaluate(Mathf.Clamp01(age/.48f)))
-                : Mathf.Lerp(.07f,chargeRadius,Mathf.SmoothStep(0,1,t/1.2f))*(1-.88f*heat*heat);
+                : Mathf.Lerp(.07f,chargeRadius,Mathf.SmoothStep(0,1,progress))*(1-.88f*heat*heat);
             float fade=1-Mathf.SmoothStep(0,1,(age-.22f)/.76f);
             // 蓄力中は球体だけを小さく保ち、発光の広がりは維持する。
             float coreRadius=burst ? radius : Mathf.Min(radius,chargeRadius*.2f);
-            Draw(core,center,2*coreRadius,t,heat,fade,burst);
+            // 爆発時のノイズの位相と流速を従来の演出に合わせる。
+            float shaderTime=age+1.5f;
+            Draw(core,center,2*coreRadius,shaderTime,heat,fade,burst);
             float pulse=burst ? heat*flash : 0;
-            Draw(halo,center,4*radius+blastRadius*4*pulse,t,heat,fade*(.66f+pulse),burst);
+            Draw(halo,center,4*radius+blastRadius*4*pulse,shaderTime,heat,fade*(.66f+pulse),burst);
             float u=Mathf.Clamp01(age/.87f);
-            Draw(ring,Vector3.up*(.035f/sizeScale),waveRadius*2.14f*(1-Mathf.Pow(1-u,3)),t,0,
+            Draw(ring,Vector3.up*(.035f/sizeScale),waveRadius*2.14f*(1-Mathf.Pow(1-u,3)),shaderTime,0,
                 burst ? 1-u*u : 0,true);
             sparks.transform.localPosition=center;
             Emit(t,age);
